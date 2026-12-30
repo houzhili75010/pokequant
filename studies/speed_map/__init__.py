@@ -1,1 +1,1 @@
-"""Reproducible speed thresholds for a fixed team."""
+"""Season-specific speed maps and historical replay."""

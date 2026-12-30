@@ -9,6 +9,7 @@ studies/beat_the_32/results/
 data/raw/
 data/normalized/
 data/snapshots/
+reports/local/
 Beat_the_32.md
 PokeQuant_Codex_Prompts.md
 .env

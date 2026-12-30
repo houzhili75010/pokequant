@@ -2,8 +2,10 @@
 
 import csv
 import re
+import tempfile
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 from urllib.request import urlopen
 
 from .io import digest, read, save, table
@@ -11,6 +13,8 @@ from .rules import validate_sp
 
 SITE = "https://champs.pokedb.tokyo/pokemon/"
 SOURCE = "バトルデータベース チャンピオンズ"
+# Defaults belong to the frozen Beat the 32 P1 interface only.
+P1 = (9, "M-D")
 PAGES = {"0894-00": "show/0894-00", "0730-00": "show/0730-00", "list": "list"}
 SECTIONS = {
     "採用技": "move",
@@ -21,20 +25,28 @@ SECTIONS = {
 }
 
 
-def metadata(path, retrieved):
+def metadata(path, retrieved, season=P1[0], regulation=P1[1]):
     text = path.read_text("utf8")
-    url = SITE + PAGES[path.stem] + "?season=9&rule=1"
-    if "シーズンM-9（ダブルバトル）" not in text.splitlines()[0] or url not in text.splitlines()[2]:
+    url = SITE + PAGES[path.stem] + f"?season={season}&rule=1"
+    lines = text.splitlines()
+    if (
+        len(lines) < 3
+        or f"シーズンM-{season}（ダブルバトル）" not in lines[0]
+        or url not in lines[2]
+    ):
         raise ValueError("Wrong season, rule, language or page")
-    stamp = re.search(r"更新日時: (\d{4}-\d\d-\d\d \d\d:\d\d)", text)[1]
+    match = re.search(r"更新日時: (\d{4}-\d\d-\d\d \d\d:\d\d)", text)
+    if not match:
+        raise ValueError("Missing data date")
+    stamp = match[1]
     datetime.strptime(stamp, "%Y-%m-%d %H:%M")
     return dict(
         source=SOURCE,
         url=url,
         retrieved_at=retrieved,
         as_of=stamp,
-        regulation="M-D",
-        season="M-9",
+        regulation=regulation,
+        season=f"M-{season}",
         format="ranked doubles",
         sample="rank order"
         if path.stem == "list"
@@ -45,7 +57,7 @@ def metadata(path, retrieved):
     )
 
 
-def fetch(folder):
+def fetch(folder, season=P1[0], regulation=P1[1]):
     """Explicit refresh to a new directory only. Cache successes, log errors."""
     folder.mkdir(parents=True, exist_ok=True)
     index = folder / "sources.json"
@@ -53,20 +65,79 @@ def fetch(folder):
     for key, part in PAGES.items():
         path = folder / (key + ".md")
         if key in sources:
-            if digest(path) != sources[key]["sha256"]:
+            if metadata(path, sources[key]["retrieved_at"], season, regulation) != sources[key]:
                 raise ValueError(path)
             continue
-        url = SITE + part + ".md?season=9&rule=1"
+        url = SITE + part + f".md?season={season}&rule=1"
         try:
             time.sleep(3)
             with urlopen(url, timeout=20) as r, path.open("xb") as dest:
                 dest.write(r.read())
-            sources[key] = metadata(path, datetime.now(timezone.utc).isoformat())
+            sources[key] = metadata(
+                path, datetime.now(timezone.utc).isoformat(), season, regulation
+            )
             save(index, sources)
         except Exception as exc:
             with (folder / "failures.log").open("a", encoding="utf8") as f:
                 print(datetime.now(timezone.utc), url, exc, file=f)
             raise
+
+
+def ranking(folder, season, regulation, top_n):
+    path = folder / "list.md"
+    source = read(folder / "sources.json")["list"]
+    if metadata(path, source["retrieved_at"], season, regulation) != source:
+        raise ValueError("Ranking fingerprint, season or regulation mismatch")
+    keys = []
+    for line in path.read_text("utf8").splitlines():
+        if not re.match(r"^\|\s*\d+\s*\|", line):
+            continue
+        parts = line.strip("|").split("|")
+        if len(parts) != 3:
+            raise ValueError(f"Malformed ranking at {len(keys) + 1}")
+        rank, link, key = map(str.strip, parts)
+        target = SITE + f"show/{key}.md?season={season}&rule=1"
+        if (
+            rank != str(len(keys) + 1)
+            or key in keys
+            or not re.fullmatch(r"\d{4}-\d\d", key)
+            or not link.endswith(f"]({target})")
+        ):
+            raise ValueError(f"Inconsistent rank or form {rank}: {key}")
+        keys.append(key)
+        if len(keys) == top_n:
+            break
+    if len(keys) != top_n:
+        raise ValueError(f"Requested {top_n} ranks, found {len(keys)}")
+    return keys, source
+
+
+def refresh(root, season, regulation, top_n):
+    """Fetch only the requested doubles leaderboard, never rewrite a prior snapshot."""
+    if (
+        type(season) is not int
+        or season < 1
+        or type(top_n) is not int
+        or top_n < 1
+        or not re.fullmatch(r"[A-Za-z0-9-]+", regulation)
+    ):
+        raise ValueError("Expected positive season and top_n, and a regulation ID")
+    parent = root / f"M-{season}" / regulation
+    parent.mkdir(parents=True, exist_ok=True)
+    url = SITE + f"list.md?season={season}&rule=1"
+    with tempfile.TemporaryDirectory(dir=parent) as tmp:
+        folder = Path(tmp) / "ranking"
+        folder.mkdir()
+        path = folder / "list.md"
+        with urlopen(url, timeout=20) as r:
+            path.write_bytes(r.read())
+        now = datetime.now(timezone.utc)
+        meta = metadata(path, now.isoformat(), season, regulation)
+        save(folder / "sources.json", {"list": meta})
+        ranking(folder, season, regulation, top_n)
+        dest = parent / (now.strftime("%Y%m%dT%H%M%S%fZ") + "-" + meta["sha256"][:12])
+        folder.rename(dest)
+    return dest
 
 
 def parse_sp(label):

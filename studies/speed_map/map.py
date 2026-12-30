@@ -1,41 +1,32 @@
-"""Fixed Jaylun probes. No usage weights and no inferred opponent builds."""
+"""Speed panels for a resolved roster and a resolved opponent pool."""
 
-import csv
-from pathlib import Path
+from dataclasses import replace
 
-from pokequant.engine import ROOT
 from pokequant.io import read
 from pokequant.order import State, bands
-from pokequant.rules import mega, stats
+from pokequant.rules import stats
 
-HERE = Path(__file__).parent
-TEAM = ROOT / "data/teams/jaylun.json"
-POOL = ROOT / "data/opponents.tsv"
+from .inputs import HERE
+
 CONFIG = HERE / "scenarios.json"
 NATURES = {"减速": "Quiet", "中性": "Modest", "加速": "Timid"}
-EXTRA = {
-    "Charizard-Mega-Y": "喷火龙 Y",
-    "Metagross-Mega": "Mega 巨金怪",
-    "Froslass-Mega": "Mega 雪妖女",
-}
-BASE = {
-    "Whimsicott": 184,
-    "Regidrago": 132,
-    "Charizard": 133,
-    "Sneasler": 172,
-    "Metagross": 134,
-    "Farigiraf": 80,
-    "Charizard-Mega-Y": 133,
-    "Metagross-Mega": 178,
-}
 
 
-def names():
-    with POOL.open(encoding="utf8") as f:
-        labels = {r["en"]: r["zh"] for r in csv.DictReader(f, delimiter="\t")}
-    if len(labels) != 50 or labels.keys() & EXTRA.keys():
-        raise ValueError("Review opponent pool")
-    return dict(sorted((labels | EXTRA).items()))
+class Panels(dict):
+    """Mapping of species to raw speeds with eligibility for conditional modifiers."""
+
+    def __init__(self, unburden, scarf=()):
+        super().__init__()
+        self.unburden = set(unburden)
+        self.scarf = set(scarf)
+
+    def eligible(self, name, state):
+        return not state.unburden or name in self.unburden
+
+    def state(self, name, state):
+        if name in self.scarf and not state.unburden:
+            return replace(state, scarf=True)
+        return state
 
 
 def check(engine, mon, state, expected):
@@ -58,46 +49,46 @@ def check(engine, mon, state, expected):
         raise ValueError((mon, state, expected, response))
 
 
-def applicable(name, state):
-    return not state.unburden or name == "Sneasler"
-
-
-def build(engine):
-    team = read(TEAM)
-    if (team["level"], team["regulation"]) != (50, "M-D"):
-        raise ValueError("Unexpected format")
-    members = team["team"]
-    forms = members + [mega(m) for m in members if m["species"] in ("Metagross", "Charizard")]
+def build(engine, study):
+    forms = study.members
     settings = {
         k: (title, State(**a), State(**b), room) for k, (title, a, b, room) in read(CONFIG).items()
     }
-    labels = names()
-    ours, grid, checks = {}, {}, 0
+    labels = study.pool
+    ours = Panels(
+        (m["species"] for m in forms if m["ability"] == "Unburden"),
+        (m["species"] for m in forms if m["item"] == "Choice Scarf"),
+    )
+    grid = Panels(study.rules.unburden)
+    checks = 0
     for m in forms:
         name = m["species"]
         v = stats(engine(m)["base"], m["sp"], m["nature"])["spe"]
         ours[name] = v
         for state in {s[1] for s in settings.values()}:
-            if applicable(name, state):
-                check(engine, m, state, v)
+            if ours.eligible(name, state):
+                check(engine, m, ours.state(name, state), v)
                 checks += 1
-    if ours != BASE or len(forms) != len(BASE):
-        raise ValueError("Team changed, recheck anchors")
 
     for name in labels:
         grid[name] = {}
         for profile, nature in NATURES.items():
             mon = dict(species=name, nature=nature, sp=[0] * 6)
-            if name == "Sneasler":
+            if name in grid.unburden:
                 mon["ability"] = "Unburden"
-            base = engine(mon)["base"]
+            try:
+                base = engine(mon)["base"]
+            except ValueError as exc:
+                raise ValueError(
+                    f"Unsupported form or ability: {name}. Review engine and rules."
+                ) from exc
             values = []
             for points in range(33):
                 mon["sp"] = [0] * 5 + [points]
                 v = stats(base, mon["sp"], nature)["spe"]
                 values.append(v)
                 for state in {s[2] for s in settings.values()}:
-                    if applicable(name, state):
+                    if grid.eligible(name, state):
                         check(engine, mon, state, v)
                         checks += 1
             grid[name][profile] = values
@@ -105,12 +96,13 @@ def build(engine):
 
 
 def intervals(ours, grid, settings):
-    for key, (_, a, b, room) in settings.items():
+    for key, (_, effect, b, room) in settings.items():
         for name, raw in ours.items():
-            if not applicable(name, a):
+            a = ours.state(name, effect)
+            if not ours.eligible(name, a):
                 continue
             for foe, profiles in grid.items():
-                if not applicable(foe, b):
+                if not grid.eligible(foe, b):
                     continue
                 for profile, values in profiles.items():
                     spans = list(bands(raw, values, a, b, room))

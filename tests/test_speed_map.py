@@ -5,6 +5,7 @@ from xml.etree import ElementTree
 
 from pokequant.engine import Engine
 from pokequant.order import Observation, State, bands, compare, compatible, next_actors
+from studies.speed_map.inputs import resolve
 from studies.speed_map.map import build, intervals
 from studies.speed_map.render import chart, explorer
 
@@ -67,7 +68,7 @@ class EngineMapTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         with Engine() as engine:
-            cls.ours, cls.grid, cls.settings, cls.names, cls.checks = build(engine)
+            cls.ours, cls.grid, cls.settings, cls.names, cls.checks = build(engine, resolve())
 
     def test_panels(self):
         self.assertEqual(len(self.names), 53)
@@ -80,9 +81,9 @@ class EngineMapTests(unittest.TestCase):
 
     def test_offline_views(self):
         args = self.ours, self.grid, self.settings
-        svg = ElementTree.fromstring(chart(*args))
+        svg = ElementTree.fromstring(chart(*args, resolve()))
         self.assertEqual(list(svg.itertext()).count("同速"), 2)
-        html = explorer(*args, self.names, intervals(*args))
+        html = explorer(*args, self.names, intervals(*args), resolve())
         data, _ = json.JSONDecoder().raw_decode(html.split("const db=", 1)[1])
         self.assertEqual(
             data["data"]["wind"]["Regidrago"]["Regieleki"]["加速"],

@@ -1,0 +1,8 @@
+{
+  "jaylun": {"file": "jaylun.json", "label": "Jaylun Original"},
+  "jaylun-139": {
+    "file": "jaylun.json",
+    "label": "Jaylun 139",
+    "patch": {"Charizard": {"sp": [22, 0, 14, 11, 0, 19]}}
+  }
+}

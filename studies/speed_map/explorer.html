@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Speed Map · Jaylun</title>
+<title>Speed Map · __TITLE__</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#f3f6f6;color:#122d3e;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
 main{width:min(960px,94%);margin:4vh auto}h1{font-size:clamp(26px,4vw,40px);margin:6px 0;line-height:1.25}
@@ -22,9 +22,9 @@ td,th{padding:10px 4px;border-bottom:1px solid #dee8e8}th{color:#45606c;font-wei
 @media(max-width:600px){h1{font-size:clamp(19px,5.9vw,26px)}.track,.scale{gap:1px}.track span{font-size:11px}td,th,.key{font-size:13px}.controls{grid-template-columns:1fr 1fr}}
 </style>
 <main>
-<small>POKÉQUANT　/　M-D　/　LV.50</small>
+<small>POKÉQUANT　/　__FORMAT__</small>
 <h1>Speed Map · 这一步谁先动？</h1>
-<p>固定 Jaylun 原配，改变对手速度点。每格代表一档投入，格数没有频率含义。</p>
+<p>固定 __LABEL__，改变对手速度点。每格代表一档投入，格数没有频率含义。</p>
 <section>
 <div class="controls">
 <label>我方形态<select id="member"></select></label>
@@ -52,8 +52,8 @@ function populate(node,items,choice){
   node.replaceChildren(...items.map(([k,v])=>new Option(v,k)));
   node.value=items.some(([k])=>k===choice)?choice:items[0][0];
 }
-populate(member,db.team.map(k=>[k,db.names[k]]),"Regidrago");
-populate(foe,Object.entries(db.names),"Regieleki");
+populate(member,db.team.map(k=>[k,__MEMBERS__[k]]),__OWN__);
+populate(foe,Object.entries(db.names),__FOE__);
 populate(profile,db.profiles.map(k=>[k,k]),"加速");
 function options(){
   const available=Object.entries(db.scenes).filter(([k])=>db.data[k][member.value]?.[foe.value]);

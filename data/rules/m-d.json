@@ -1,0 +1,15 @@
+{
+  "regulation": "M-D",
+  "battle_format": "champions_doubles_6pick4",
+  "level": 50,
+  "mechanics": "champions-speed-v1",
+  "engine": "1c8d037b818862259d3debbf4ac4ee363b9d8a7a",
+  "legal_species": null,
+  "unburden": ["Sneasler"],
+  "mega": [
+    ["Charizard", "Charizardite Y", "Charizard-Mega-Y", "Drought", "喷火龙 Y"],
+    ["Metagross", "Metagrossite", "Metagross-Mega", "Tough Claws", "Mega 巨金怪"],
+    ["Froslass", "Froslassite", "Froslass-Mega", "Snow Warning", "Mega 雪妖女"]
+  ],
+  "mapping": {}
+}
