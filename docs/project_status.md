@@ -9,7 +9,7 @@
 | P1 | 已有 M-9 前 20/50 全队压力矩阵。原始页和结果只留本地，本轮未扩展 |
 | 03A | [第一次实验](../reports/03a-20261230T054342886580Z/report.md) 计算条件存活。最终复核统一 p、q 模型，支持双向打平求解、SVG、CSV、离线交互与自动交接 |
 | 未解决 | 实机一致性、实际受击前血量与对手配置的联合分布、独立样本外效用，均不能凭压力集推断 |
-| [Pick Four](pick_four.md) | 已归档 P0–P6 设计，尚未启动。等 Speed Map 完成后，由研究负责人决定是否启动 P0–P1 |
+| [Pick Four](pick_four.md) | 已归档 P0–P6 设计及 [Case 001 手工推演](case_studies/001_jaylun_vs_kike.md)。顺序为 P0 → P1，待 Speed Map 验收后决定是否启动 |
 | [研究路线图](roadmap.md) | [Meta Dynamics](meta_dynamics.md) 保留公开策略、拥挤与适应的研究问题，暂缓 |
 
 ### 决策记录
