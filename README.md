@@ -4,23 +4,29 @@ Quantitative research for competitive Pokémon. The first study asks when reallo
 
 [Latest review handoff](reports/latest.md) · [Baseline study](studies/beat_the_32/p0/report.md) · [Project status](docs/project_status.md) · [Research roadmap](docs/roadmap.md) · [API](docs/api.md)
 
-**Speed Map is ready for review.** Under Tailwind, Jaylun's Regidrago and Mega Charizard Y reach 264 and 266. A Timid Regieleki needs only 23 Speed points to beat both. An earlier Electroweb that lowers Speed puts both at 176. See the [report](reports/speed-map-20261230T073802176695Z/report.md), [chart](reports/speed-map-20261230T073802176695Z/speed.svg) and [offline explorer](reports/speed-map-20261230T073802176695Z/explorer.html). [Pick Four case 001](docs/case_studies/001_jaylun_vs_kike.md) is a hypothetical matchup. The selection study awaits approval.
+**Research is frozen after Speed Map P0.1.** The M-D / M-9 baseline has passed independent replay. The next input is real battle experience and replays, subject to a new decision by the research owner.
+
+[Original Showdown paste](data/teams/exports/jaylun.txt) · [Experimental 139 Speed paste](data/teams/exports/jaylun-139.txt) · [Season and rule guide](docs/speed_map.md)
+
+**Historical result.** Under Tailwind, Jaylun's Regidrago and Mega Charizard Y reach 264 and 266. A Timid Regieleki needs only 23 Speed points to beat both. An earlier Electroweb that lowers Speed puts both at 176. See the [report](reports/speed-map-20261230T073802176695Z/report.md), [chart](reports/speed-map-20261230T073802176695Z/speed.svg) and [offline explorer](reports/speed-map-20261230T073802176695Z/explorer.html). [Pick Four case 001](docs/case_studies/001_jaylun_vs_kike.md) is a hypothetical matchup. Selection research remains paused.
 
 **03A closed.** Under equal weights for Rock Slide, Rock Tomb and Thunderbolt, moving three Defense points into two HP and one Special Defense point improves single-hit survival across both tested HP models. This holds even with zero probability of starting at full HP. The actual mix of attacks in ranked play remains unknown. See [the decision boundary and final report](reports/03a-final-20261230T060451575536Z/report.md).
 
 ### Run locally
 
-Use a source checkout, Python 3.12, Node 24 and NumPy 2.3.5. Install NumPy once with `python -m pip install numpy==2.3.5`. The pinned Champions calculator is bundled under its [own MIT license](vendor/LICENSE). The core experiments use no network or account.
+Use a source checkout, Python 3.12, Node 24 and NumPy 2.3.5. Install NumPy once with `python -m pip install numpy==2.3.5`. The pinned Champions calculator is bundled under its [own MIT license](vendor/LICENSE). The core experiments use no network or account. Use the Showdown command in a Champions format. Its EVs field contains the original 0–32 stat points without conversion.
 
 ```sh
 python -m pokequant validate --team jaylun --offline
-python -m pokequant speed-map --offline
+python -m pokequant speed-map --team jaylun --season 9 --offline
+python -m pokequant speed-map --team jaylun-139 --season 9 --offline
+python -m pokequant showdown --team jaylun --offline
 python -m pokequant boundary --offline
 python -m pokequant query --input examples/batch.json --offline
 python -m unittest discover -s tests -v
 ```
 
-The [Speed Map command](docs/speed_map.md) verifies turn order against the pinned engine's speed calculations. Open the generated explorer.html locally. The boundary command checks the archived rolls and exact model probabilities. Both commands write dated outputs and update the [review handoff](reports/latest.md) to the last successful run. For the initial experiment use `python -m pokequant survival --offline`. It compares nine damage distributions with P0 and leaves the final handoff in place.
+The [Speed Map command](docs/speed_map.md) verifies turn order against the pinned engine's speed calculations. Open the generated explorer.html locally. The boundary command checks the archived rolls and exact model probabilities. Speed Map now writes dated directories under ignored reports/local and leaves the [freeze handoff](reports/latest.md) intact. The historical boundary command still updates that pointer when explicitly replayed. For the initial experiment use `python -m pokequant survival --offline`. It compares nine damage distributions with P0 and leaves the final handoff in place.
 
 For a separate full P0 search run `python -m pokequant compare --p0 --offline --budgets 0,4,8,16,free`. Outputs go to `studies/beat_the_32/p0-replay/`, leaving historical evidence intact. To skip the full P0 search test as in CI, set `POKEQUANT_SKIP_SEARCH=1`.
 
