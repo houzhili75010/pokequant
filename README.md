@@ -8,6 +8,8 @@ Quantitative research for competitive Pokémon. The first study asks when reallo
 
 [Original Showdown paste](data/teams/exports/jaylun.txt) · [Experimental 139 Speed paste](data/teams/exports/jaylun-139.txt) · [Season and rule guide](docs/speed_map.md)
 
+[What to save before a battle](docs/decision_benchmark.md#实战前先保住什么) · [External research review](docs/external_research.md) · [Future decision benchmark](docs/decision_benchmark.md)
+
 **Historical result.** Under Tailwind, Jaylun's Regidrago and Mega Charizard Y reach 264 and 266. A Timid Regieleki needs only 23 Speed points to beat both. An earlier Electroweb that lowers Speed puts both at 176. See the [report](reports/speed-map-20261230T073802176695Z/report.md), [chart](reports/speed-map-20261230T073802176695Z/speed.svg) and [offline explorer](reports/speed-map-20261230T073802176695Z/explorer.html). [Pick Four case 001](docs/case_studies/001_jaylun_vs_kike.md) is a hypothetical matchup. Selection research remains paused.
 
 **03A closed.** Under equal weights for Rock Slide, Rock Tomb and Thunderbolt, moving three Defense points into two HP and one Special Defense point improves single-hit survival across both tested HP models. This holds even with zero probability of starting at full HP. The actual mix of attacks in ranked play remains unknown. See [the decision boundary and final report](reports/03a-final-20261230T060451575536Z/report.md).

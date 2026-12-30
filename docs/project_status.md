@@ -15,6 +15,10 @@
 
 ### 冻结范围
 
+2026-12-30 补充[外部文献及代码审阅](external_research.md)，并更新 [Pick Four](pick_four.md#拆开预览影响与利用收益) 与 [Speed Map](speed_map.md#速度信息值几个行动) 的后续设计。五组[决策评测](decision_benchmark.md)为 **Future Research / Not Started**。本次只有文档变更，沿用原研究交接与验收结果。
+
+**实战交接**　每次改队保留实际队表，每局私存回放、自己哪一边、队伍版本和首发后排顺序。关键预判来得及就留一句。详见[最小记录示例](decision_benchmark.md#实战前先保住什么)。
+
 先由研究负责人实际对战、保留 Replay 与操作体验，记录值得复核的具体决策。新研究须重新确认。暂停 Pick Four P0/P1、Replay 解析、自动化研究日志、新的 Beat the 32 实验和 Meta Dynamics。没有安排定时刷新或自动启动。
 
 P0.1 支持显式赛季、规则、快照、队伍版本与对手池。[复跑与维护说明](speed_map.md) · [原版队伍](../data/teams/exports/jaylun.txt) · [139 速实验版](../data/teams/exports/jaylun-139.txt)。实验版从喷火龙物防挪 6 点到速度，只作输入验证。未核定其他赛季的合法池或新机制。

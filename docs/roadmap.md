@@ -12,6 +12,25 @@
 | 归因与维护 | Performance Attribution 区分构筑、选出、操作、信息与运气 | 因果不可识别时只报观察 |
 | 换队与演化 | Meta Rotation 评估调整和学习成本。[Meta Dynamics](meta_dynamics.md) 研究群体变化 | 预测未来是否比适应当前更有效 |
 
+### 实战优先 · 研究仍冻结
+
+[外部调研与证据分级](external_research.md)对照了明表 BO3 搜索、暗表 BO1 推断、代理评测和启发式学习。当前只做个人实战准备。以下优先级与 Pick Four 内部阶段独立，均不触发自动任务。
+
+| 建议优先级 | 决定与前提 |
+| --- | --- |
+| P0 · 现在 | [保留最少的实战信息](decision_benchmark.md#实战前先保住什么)，重点是队伍版本、视角、真实四只及揭晓前的判断 |
+| P1 · 获准重启后 | 视具体失误选择截断复盘、速度证据核查或原定 Pick Four P0 → P1。先验证能否改变一个选择 |
+| P2 · 独立样本足够后 | 比较选出和速度预测校准、针对性策略及工具对个人决策的增益，验证对陌生队和时间漂移的敏感性 |
+| P3 · 长期 | 前述短测暴露真实瓶颈后，再评估完整本地模拟、均衡搜索、专用学习系统与成本 |
+
+### LLM vs Algorithm vs Human — VGC Decision Benchmark
+
+**Future Research / Not Started** · [五组权限、比较与评测协议](decision_benchmark.md)
+
+A 通用大模型直接决策，B 同模型使用专用工具，C 大模型开发、比赛时独立运行的非神经启发式程序，D 专用学习代理，E 研究负责人使用 PokéQuant。另保留无工具的人类基线 E0。依次看 B−A、C−B、D−C、E−B 和 E−E0，分别检验工具、算法固化、专用学习、人机差别与个人工具收益。系统差异仍含预算、经验与数据差异。
+
+Team Preview 和 Speed Inference 从有时间截止点的录像独立出题。Single-Turn Decision 还需可信合法动作与续局口径。Full Battle 依赖本地规则一致性、固定对手池、可配对的重复试验与独立终测。未安排公开天梯自动对战。此项归档不改变下方启动条件。
+
 ### Pick Four 的启动条件
 
 [Case 001](case_studies/001_jaylun_vs_kike.md) 用同一假想对局说明分工。Beat the 32 提供伤害和存活档，Speed Map 负责出手顺序，Pick Four 研究选出约束与行动成本，[动态决策](methodology.md#动态决策与胜率验证)跟踪信息流与胜率估计，[Meta Dynamics](meta_dynamics.md)另行考察群体变化。P0 → P1 的先后顺序已确定，暂不启动。
