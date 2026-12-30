@@ -10,7 +10,8 @@ from .pokedb import fetch
 def main():
     parser = argparse.ArgumentParser(prog="pokequant")
     parser.add_argument(
-        "command", choices=["validate", "explain", "compare", "snapshot", "query", "survival"]
+        "command",
+        choices=["validate", "explain", "compare", "snapshot", "query", "survival", "boundary"],
     )
     parser.add_argument("--input", type=Path, help="JSON request or array. Defaults to stdin")
     parser.add_argument("--team", choices=["jaylun"], default="jaylun")
@@ -20,6 +21,11 @@ def main():
     parser.add_argument("--p0", action="store_true", help="Skip the environment matrix")
     parser.add_argument("--snapshot", type=Path, help="Separate M-9 snapshot folder")
     args = parser.parse_args()
+    if args.command == "boundary":
+        from studies.beat_the_32.final_review import execute
+
+        execute()
+        return
     if args.command == "query":
         from .api import query
 

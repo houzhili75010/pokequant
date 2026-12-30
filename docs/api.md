@@ -1,5 +1,7 @@
 # 离线脚本接口 v1
 
+最终研究入口为 `python -m pokequant boundary --offline`。它从已固定的 03A 伤害档重算两种模型，输出报告、边界 CSV、图表及离线滑块，更新 reports/latest.md。历史 survival 命令仍生成带时间的 03A 初审重放，不替换最新交接。通用的 `pokequant.survival.Surface(v00, v01, v10, v11)` 按 (p,q) 四角构造，支持 `at(p,q)`、`solve_q(p)` 和 `solve_p(q)`。参数用 fractions.Fraction 保留精确值。对两个收益面求差后再解零点，返回关系说明和阈值，无唯一交点时阈值为 None。
+
 在仓库根目录使用 Python 3.12、NumPy 2.3.5 和 Node 24。命令 `python -m pokequant query --offline --input examples/batch.json` 读取一个对象或对象数组，不传文件则读 UTF-8 标准输入。返回相同形状的 JSON，数组按输入顺序，整批复用一个 Node 进程。每一项都检查 ok，错误项返回 error.code 与 message。格式损坏或无法加载引擎时进程退出码为 1。
 
 ```python

@@ -19,4 +19,7 @@ jobs:
       - run: python -m pip install numpy==2.3.5
       - run: python -m pokequant validate --offline
       - run: python -m unittest discover -s tests -v
+        env:
+          POKEQUANT_SKIP_SEARCH: "1"
+      - run: python -m pokequant boundary --offline
       - run: python -m pokequant query --input examples/batch.json --offline

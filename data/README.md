@@ -1,5 +1,9 @@
 # 数据边界
 
+### 发布范围
+
+仓库保留研究者整理的数值配置、场景、少量回归对照以及本地引擎生成的结果。公开网页的原文、原始排名表、派生的 P1 矩阵与私人提示词留在仓库之外。没有收录游戏图片、音视频或对战录像。项目的 MIT 许可仅覆盖原创代码。Smogon 编译包按其[上游声明](../vendor/LICENSE)随附许可和版权信息，构建版本见[说明](../vendor/README.md)。其他来源仅链接或注明出处，未将其数据改按项目许可证发布。
+
 - [固定队表](teams/jaylun.json) 来自本地研究文档的 JSON，公开队伍编号 [9N8HV7LDY6](https://op.gg/zh-cn/pokemon-champions/replica-teams/9N8HV7LDY6)。未验证租借代码是否仍可用。
 - 排名与两张详情均为 バトルデータベース チャンピオンズ 的 M-9 双打页面，页面标记 2026-12-30 08:29。[榜单](https://champs.pokedb.tokyo/pokemon/list?season=9&rule=1) · [电柱](https://champs.pokedb.tokyo/pokemon/show/0894-00?season=9&rule=1) · [西狮海壬](https://champs.pokedb.tokyo/pokemon/show/0730-00?season=9&rule=1)。取站点[提供的 Markdown 入口](https://champs.pokedb.tokyo/llms.txt)，本地原文见 raw。来源和抓取时间见 raw/sources.json，as_of 使用原站显示时间，样本数未披露。日文列名 H/A/B/C/D/S 对应 HP、攻击、防御、特攻、特防、速度。
 - opponents.tsv 是配套的人工场景表，以图鉴号和形态号关联。中英文名、指定特性和攻击由研究者选取。每只只试一种对手主攻配置，未估计道具或性格的出现概率。排名数据与假设配置独立存储。只对两张详情的可见分项做边际统计，招式可多选。

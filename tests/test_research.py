@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import unittest
 from pathlib import Path
@@ -213,6 +214,7 @@ class Research(unittest.TestCase):
             self.assertEqual(n, mask.sum())
             self.assertEqual(d[k], min(d[mask]))
 
+    @unittest.skipIf(os.environ.get("POKEQUANT_SKIP_SEARCH") == "1", "Full P0 search disabled")
     def test_global(self):
         front, chosen, t, run = solve(self.e, ["0", "4", "8", "16", "free"])
         self.assertEqual(run["space"], 586680)

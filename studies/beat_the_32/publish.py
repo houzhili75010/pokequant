@@ -90,12 +90,5 @@ def execute():
     (out / "handoff.md").write_text(summary, encoding="utf8")
     run["artifacts"] = {p.name: digest(p) for p in sorted(out.iterdir())}
     save(out / "manifest.json", run)
-    # Render the same text with paths relative to the latest entry.
-    latest = summary.replace("](../../", "](../")
-    for name in ("manifest.json", "report.md", "survival.svg", "models.csv", "intervals.csv"):
-        latest = latest.replace(f"]({name})", f"]({rid}/{name})")
-    pointer = out.parent / "latest.md"
-    tmp = out.parent / (rid + ".tmp")
-    tmp.write_text(latest + f"\n[本次归档]({rid}/handoff.md)\n", encoding="utf8")
-    tmp.replace(pointer)
+    # Replaying a historical study must not displace the final review.
     print(out / "report.md")

@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03A · 喷火龙 Y 决策边界</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;color:#142c41;background:#f6f8fa;max-width:1080px;margin:3vw auto;padding:0 18px}
+h1{font-size:clamp(22px,3vw,34px);margin:0}p{color:#536677}
+section{display:flex;flex-wrap:wrap;gap:20px}label{flex:1;min-width:235px}input{width:100%;accent-color:#027764}
+output{font-weight:bold;color:#0b6455}table{border-collapse:collapse;width:100%;background:white}
+td,th{text-align:right;padding:9px;border-bottom:1px solid #dde6eb;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}div{overflow:auto}
+button{margin:8px 10px 16px 0;border:1px solid #bacbd4;border-radius:6px;padding:6px 11px;font:inherit;color:#143d53;background:white;cursor:pointer}
+img{width:100%;margin-top:14px}strong{display:block;margin-top:16px;color:#095b51}
+</style>
+<h1>喷火龙 Y · 是否从物防挪出 3 点？</h1>
+<p>微调为 +2 HP、+1 特防、−3 物防。三招共用同一满血概率，双岩崩和岩封各占余下权重的一半。这里只算一次命中且无暴击时存活的概率。</p>
+<section>
+<label>受击前满血概率 p　<output id="pv"></output><input id="p" type="range" min="0" max="100" step=".01" value="50"></label>
+<label>十万伏特权重 q　<output id="qv"></output><input id="q" type="range" min="0" max="100" step="any" value="15"></label>
+</section>
+<button id="equal">三招等权</button><button id="reset">p = 50%，q = 15%</button>
+<div><table><thead><tr><th>非满血模型</th><th>原配</th><th>微调</th><th>差值（百分点）</th><th>打平 q*</th><th>较优方</th></tr></thead><tbody></tbody></table></div>
+<strong id="verdict" aria-live="polite"></strong>
+<p>按未舍入的结果判定，边界附近显示值可能相同。q 是假设的风险权重，不代表排位使用率或胜率。图示范围到 35%，滑块可调至 100%。</p>
+<img src="boundary.svg" alt="决策区域图，横轴满血概率，纵轴十万权重">
+<script>
+const models=/*MODEL*/;
+const el=id=>document.getElementById(id),pct=n=>(n*100).toFixed(2)+'%';
+function show(){
+ const p=+el('p').value/100,q=+el('q').value/100;
+ el('pv').textContent=pct(p);el('qv').textContent=pct(q);
+ const tbody=document.querySelector('tbody');tbody.replaceChildren();
+ const sign=[];
+ for(const [id,model] of Object.entries(models)){
+  const value=([a,b,c,d],weight)=>(1-p)*((1-weight)*a+weight*b)+p*((1-weight)*c+weight*d);
+  const j=value(model.jaylun,q),t=value(model.tweak,q);
+  const g=w=>value(model.tweak,w)-value(model.jaylun,w);
+  const tie=-g(0)/(g(1)-g(0)), delta=t-j;
+  const choice=Math.abs(delta)<1e-12?'平局':delta>0?'微调':'原配';
+  sign.push(choice);
+  const tr=tbody.insertRow();
+  for(const text of [id==='A'?'A · 90%–100%':'B · 75%–100%',pct(j),pct(t),(delta>0?'+':'')+(delta*100).toFixed(3),pct(tie),choice])tr.insertCell().textContent=text;
+ }
+ el('verdict').textContent=sign[0]===sign[1]?'两个模型一致，结果为'+sign[0]+'。':'结论取决于血量模型。';
+}
+el('p').oninput=el('q').oninput=show;
+el('equal').onclick=()=>{el('q').value=100/3;show()};
+el('reset').onclick=()=>{el('p').value=50;el('q').value=15;show()};
+show();
+</script></html>

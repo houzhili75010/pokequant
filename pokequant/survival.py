@@ -12,7 +12,11 @@ class Curve:
     rolls: tuple[int, ...]
 
     def __post_init__(self):
-        if self.hp < 1 or len(self.rolls) != 16 or any(type(d) is not int or d < 0 for d in self.rolls):
+        if (
+            self.hp < 1
+            or len(self.rolls) != 16
+            or any(type(d) is not int or d < 0 for d in self.rolls)
+        ):
             raise ValueError("Expected positive HP and 16 nonnegative integer rolls")
 
     def count(self, k):
@@ -78,7 +82,39 @@ def crossover(physical, electric):
         return "恒等", None
     if physical * electric > 0:
         return ("全程占优" if physical > 0 else "全程不利"), None
-    q = physical / (physical - electric)
+    q = F(physical) / (F(physical) - F(electric))
     if q in (0, 1):
         return ("端点平局，其余占优" if physical + electric > 0 else "端点平局，其余不利"), q
     return ("高于阈值占优" if electric > 0 else "低于阈值占优"), q
+
+
+def mix(start, end, weight):
+    """Exact interpolation. Pass Fraction weights for decimal probabilities."""
+    w = F(weight)
+    if not 0 <= w <= 1:
+        raise ValueError("Weight must lie in [0, 1]")
+    return (1 - w) * F(start) + w * F(end)
+
+
+@dataclass(frozen=True)
+class Surface:
+    """Payoff or payoff difference at the four corners of a unit square."""
+
+    v00: F
+    v01: F
+    v10: F
+    v11: F
+
+    def at(self, p, q):
+        return mix(mix(self.v00, self.v01, q), mix(self.v10, self.v11, q), p)
+
+    def solve_q(self, p):
+        return crossover(self.at(p, 0), self.at(p, 1))
+
+    def solve_p(self, q):
+        return crossover(self.at(0, q), self.at(1, q))
+
+    def __sub__(self, other):
+        return Surface(
+            self.v00 - other.v00, self.v01 - other.v01, self.v10 - other.v10, self.v11 - other.v11
+        )
