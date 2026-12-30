@@ -1,0 +1,48 @@
+{
+  "id": "speed-map-20261230T073802176695Z",
+  "time": "2026-12-30T07:38:02.176695+00:00",
+  "git": {
+    "commit": "d843dbcd5e1d5141e802c13576e8d0727f2292e0",
+    "dirty": false,
+    "changed_entries": 0
+  },
+  "tests": 10,
+  "engine_checks": 15881,
+  "intervals": 16668,
+  "python": "3.12.14",
+  "node": "v24.22.3",
+  "command": "python -m pokequant speed-map --offline",
+  "engine": "1c8d037b818862259d3debbf4ac4ee363b9d8a7a",
+  "engine_sha256": "38d77eaf11f9db189de402d204b96e00151daf0b4abc75666f731482a4ab3b62",
+  "inputs": {
+    "data/opponents.tsv": "9b81b02862e42167851969de9b23cc615662da66a083520db07112eaa13c558a",
+    "data/teams/jaylun.json": "77007047853228578e61485c46c1ebc608cf26e51788ef7b62c246e92df26014",
+    "docs/speed_map.md": "e7921d2116b88efa9a36fd03ff73aebece13f547ff995b2bbdee7635ad3eadfb",
+    "pokequant/__init__.py": "98c00b287ffc946136c314d27a0f6c5dd050213df69bf49be0b85332c54c56ff",
+    "pokequant/__main__.py": "c8b1245763b3df3253dbe047fc5b5a9cd160b9e360605796853211968c398de1",
+    "pokequant/api.py": "23166cc3c63b559189b9e0005d06194b9c54f94f60902040f8f50878f5b43a54",
+    "pokequant/bridge.cjs": "4f052b3b8163f774ba9580976db7f2d7804c0a0aaf81268b8f5513bd1ea59673",
+    "pokequant/coverage.py": "5b673cdc07d7b3284c2cded1cbf19b39c79525568c3b22e809b8e32ade3da938",
+    "pokequant/engine.py": "84b09b8be2ae90c749c7144f0425f047955c3c5c78b8d28ba7b0ee0226dc6561",
+    "pokequant/io.py": "4f335aa54a811e8f70130ad5624cdc9d0ba371c2e4bf2d14b7a540b51415a27e",
+    "pokequant/order.py": "cc9c7a3a7941ebf25c2cc079153bd35f74a475fe3beb70d5a5132967d0490cee",
+    "pokequant/pokedb.py": "d38b366f375bad423df66905ccddc0a1292b6e672323f0d73ca9a415a61d57b7",
+    "pokequant/rules.py": "535183cf75bb627b6685578a8b244e2a425c893807b47faf69838f705ad4038c",
+    "pokequant/survival.py": "038eb72572f8eda0d0c877bb6f3017375bd7d441789c92688168746e91771c99",
+    "studies/speed_map/__init__.py": "28a33f97c3a7618317f679fd41f1cad6aa3867a16254f3999072c4be9cf27691",
+    "studies/speed_map/explorer.html": "8f9496c9ab2ed7a02c8b31f95b297287df79a04e1c47d0f6a386bd70c067b3ab",
+    "studies/speed_map/map.py": "a853e1af7aff2a14c9fc4ca177ea0c9bc2f42c58d5008034f2524b9ed1689a9d",
+    "studies/speed_map/render.py": "e0c3b1bd64c8271ab45cefadbbb47300710cad25f561ced6709841960615fc1c",
+    "studies/speed_map/run.py": "dc5d3f4a8c1e765b137182ab1fd3c2c20ad5e70f19823a85a272bc3397de1bba",
+    "studies/speed_map/scenarios.json": "8901e504871eac1d73f52a380e04bd92bcec1dc31e17d5056871d1051cb0974f",
+    "tests/test_speed_map.py": "0fffd898620538135c27521acfd2b1eae06f1973b0e6bcdc3ac98e44cbeb0ca8"
+  },
+  "artifacts": {
+    "explorer.html": "e01b1ed3d840895589bc45de57ae8c5947f03000a51d66e89d44f02477d61360",
+    "handoff.md": "9cd9980550f259940a29187e81fa9eb5556d56803392351ab017896c2b0bc085",
+    "intervals.csv": "75962a8ad8c1de5a6e726ad3b0085dee9913503bd9bb4b4c7c2b31ea7dca9efd",
+    "report.md": "b2d160cf46b97260475a09880b5689b7916979a7aa2c81404d09ca56505164e0",
+    "speed.svg": "85fe1222065646baf98577b153f0389e8123068a46f1c969f03bc1d27cf08102",
+    "speeds.csv": "a18f90bafb8027da166f717c8f147a719e03b950db0dd6f8a94f89629e98f727"
+  }
+}

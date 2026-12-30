@@ -4,7 +4,9 @@ Quantitative research for competitive Pokémon. The first study asks when reallo
 
 [Latest review handoff](reports/latest.md) · [Baseline study](studies/beat_the_32/p0/report.md) · [Project status](docs/project_status.md) · [Research roadmap](docs/roadmap.md) · [API](docs/api.md)
 
-**03A closed.** Under equal weights for Rock Slide, Rock Tomb and Thunderbolt, moving three Defense points into two HP and one Special Defense point improves single-hit survival across both tested HP models. This holds even with zero probability of starting at full HP. The actual mix of attacks in ranked play remains unknown. See [the decision boundary and final report](reports/latest.md).
+**Speed Map is ready for review.** Under Tailwind, Jaylun's Regidrago and Mega Charizard Y reach 264 and 266. A Timid Regieleki needs only 23 Speed points to beat both. An earlier Electroweb that lowers Speed puts both at 176. See the [report](reports/speed-map-20261230T073802176695Z/report.md), [chart](reports/speed-map-20261230T073802176695Z/speed.svg) and [offline explorer](reports/speed-map-20261230T073802176695Z/explorer.html). [Pick Four case 001](docs/case_studies/001_jaylun_vs_kike.md) is a hypothetical matchup. The selection study awaits approval.
+
+**03A closed.** Under equal weights for Rock Slide, Rock Tomb and Thunderbolt, moving three Defense points into two HP and one Special Defense point improves single-hit survival across both tested HP models. This holds even with zero probability of starting at full HP. The actual mix of attacks in ranked play remains unknown. See [the decision boundary and final report](reports/03a-final-20261230T060451575536Z/report.md).
 
 ### Run locally
 
@@ -12,12 +14,13 @@ Use a source checkout, Python 3.12, Node 24 and NumPy 2.3.5. Install NumPy once 
 
 ```sh
 python -m pokequant validate --team jaylun --offline
+python -m pokequant speed-map --offline
 python -m pokequant boundary --offline
 python -m pokequant query --input examples/batch.json --offline
 python -m unittest discover -s tests -v
 ```
 
-The boundary command checks the archived rolls and exact model probabilities, then writes a new dated report, SVG, offline explorer and [review handoff](reports/latest.md). For the initial experiment use `python -m pokequant survival --offline`. It compares nine damage distributions with P0 and leaves the final handoff in place.
+The [Speed Map command](docs/speed_map.md) verifies turn order against the pinned engine's speed calculations. Open the generated explorer.html locally. The boundary command checks the archived rolls and exact model probabilities. Both commands write dated outputs and update the [review handoff](reports/latest.md) to the last successful run. For the initial experiment use `python -m pokequant survival --offline`. It compares nine damage distributions with P0 and leaves the final handoff in place.
 
 For a separate full P0 search run `python -m pokequant compare --p0 --offline --budgets 0,4,8,16,free`. Outputs go to `studies/beat_the_32/p0-replay/`, leaving historical evidence intact. To skip the full P0 search test as in CI, set `POKEQUANT_SKIP_SEARCH=1`.
 
