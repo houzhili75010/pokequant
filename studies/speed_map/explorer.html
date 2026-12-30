@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speed Map · Jaylun</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f3f6f6;color:#122d3e;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(960px,94%);margin:4vh auto}h1{font-size:clamp(26px,4vw,40px);margin:6px 0;line-height:1.25}
+small,label,p{color:#45606c}small{font-weight:700;letter-spacing:2px}
+section{background:white;border-radius:14px;padding:clamp(14px,3vw,32px);margin:22px 0;box-shadow:0 4px 22px #21384809}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
+label{display:block;font-size:14px} select,input{display:block;width:100%;margin:6px 0 0;font:inherit;color:#122d3e;accent-color:#00685e}
+select{padding:9px 6px;border-radius:6px;border:1px solid #adbdc1;background:white}input{cursor:pointer}
+#summary{font-size:22px;font-weight:700;margin:18px 0 8px}
+.track,.scale{display:grid;grid-template-columns:repeat(33,minmax(0,1fr));gap:2px}
+.track{margin-top:14px}.track span{border-radius:3px;height:36px;text-align:center;line-height:36px;font-weight:700;cursor:pointer}
+.scale{font-size:12px;color:#45606c;text-align:center;margin-bottom:16px}
+.first{background:#086c64;color:white}.tie{background:#ffda86;color:#533000}.last{background:#933c45;color:white}
+.selected{outline:2px solid #122d3e;outline-offset:2px;z-index:1}
+.key{padding:4px 10px;border-radius:5px;display:inline-block;margin:2px 8px 2px 0;font-weight:600}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:10px 4px;border-bottom:1px solid #dee8e8}th{color:#45606c;font-weight:500}
+@media(max-width:600px){h1{font-size:clamp(19px,5.9vw,26px)}.track,.scale{gap:1px}.track span{font-size:11px}td,th,.key{font-size:13px}.controls{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<small>POKÉQUANT　/　M-D　/　LV.50</small>
+<h1>Speed Map · 这一步谁先动？</h1>
+<p>固定 Jaylun 原配，改变对手速度点。每格代表一档投入，格数没有频率含义。</p>
+<section>
+<div class="controls">
+<label>我方形态<select id="member"></select></label>
+<label>对方形态<select id="opponent"></select></label>
+<label>对方速度性格<select id="profile"></select></label>
+<label>生效状态<select id="scene"></select></label>
+</div>
+<div id="summary" aria-live="polite"></div>
+<label>对方速度点　<output id="value"></output><input id="sp" type="range" min="0" max="32" value="23"></label>
+<div id="track" class="track"></div><div id="scale" class="scale"></div>
+<div><span class="key first">↑ 我方先手</span><span class="key tie">＝ 同速</span><span class="key last">↓ 我方后手</span></div>
+</section>
+<section>
+<table><thead><tr><th>对方速度点</th><th>对方有效速度</th><th>我方顺序</th></tr></thead><tbody id="ranges"></tbody></table>
+<p id="note"></p>
+</section>
+<p>只比较仍可执行且优先度相同的招式。空间反转速度顺序，保留同速。降速、麻痹或轻装均假设已经生效，未判定道具触发、无法行动或改序招式。要比较变化后的顺序，请只考虑本回合还没行动的成员。</p>
+</main>
+<script>
+const db=__DATA__;
+const el=id=>document.getElementById(id);
+const member=el("member"),foe=el("opponent"),profile=el("profile"),scene=el("scene"),sp=el("sp");
+const labels=["后手","同速","先手"],classes=["last","tie","first"],marks=["↓","=","↑"];
+function populate(node,items,choice){
+  node.replaceChildren(...items.map(([k,v])=>new Option(v,k)));
+  node.value=items.some(([k])=>k===choice)?choice:items[0][0];
+}
+populate(member,db.team.map(k=>[k,db.names[k]]),"Regidrago");
+populate(foe,Object.entries(db.names),"Regieleki");
+populate(profile,db.profiles.map(k=>[k,k]),"加速");
+function options(){
+  const available=Object.entries(db.scenes).filter(([k])=>db.data[k][member.value]?.[foe.value]);
+  populate(scene,available,scene.value||"wind");
+  render();
+}
+function range(a,b){return a===b?String(a):a+"–"+b}
+function render(){
+  const key=scene.value,m=member.value,f=foe.value,p=profile.value,n=Number(sp.value);
+  const [speed,...parts]=db.data[key][m][f][p],values=db.speeds[key][f][p];
+  el("track").replaceChildren();el("scale").replaceChildren();el("ranges").replaceChildren();
+  el("value").textContent=n+" / 32";
+  for(const [i,j,result] of parts){
+    const row=el("ranges").insertRow();
+    for(const text of [range(i,j),range(values[i],values[j]),labels[result]])row.insertCell().textContent=text;
+    for(let pos=i;pos<=j;pos++){
+      const bar=document.createElement("span"),tick=document.createElement("span");
+      bar.className=classes[result];bar.textContent=marks[result];
+      bar.title=pos+" 点 · "+values[pos]+" · 我方"+labels[result];
+      bar.onclick=()=>{sp.value=pos;render()};
+      if(pos===n){
+        bar.classList.add("selected");
+        el("summary").textContent="我方"+labels[result]+"　"+speed+" 对 "+values[pos];
+      }
+      tick.textContent=pos%4===0?pos:"";
+      el("track").append(bar);el("scale").append(tick);
+    }
+  }
+  el("note").textContent=parts.length===1?"当前性格下，0–32 点的判断一致。":"当前性格下，投入会改变行动顺序。区间端点均计入。";
+}
+member.onchange=foe.onchange=options;
+scene.onchange=profile.onchange=sp.oninput=render;
+options();
+</script></html>

@@ -11,7 +11,16 @@ def main():
     parser = argparse.ArgumentParser(prog="pokequant")
     parser.add_argument(
         "command",
-        choices=["validate", "explain", "compare", "snapshot", "query", "survival", "boundary"],
+        choices=[
+            "validate",
+            "explain",
+            "compare",
+            "snapshot",
+            "query",
+            "survival",
+            "boundary",
+            "speed-map",
+        ],
     )
     parser.add_argument("--input", type=Path, help="JSON request or array. Defaults to stdin")
     parser.add_argument("--team", choices=["jaylun"], default="jaylun")
@@ -21,6 +30,11 @@ def main():
     parser.add_argument("--p0", action="store_true", help="Skip the environment matrix")
     parser.add_argument("--snapshot", type=Path, help="Separate M-9 snapshot folder")
     args = parser.parse_args()
+    if args.command == "speed-map":
+        from studies.speed_map.run import execute
+
+        execute(args.snapshot)
+        return
     if args.command == "boundary":
         from studies.beat_the_32.final_review import execute
 

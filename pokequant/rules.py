@@ -7,6 +7,7 @@ NATURES = {
     "Timid": (5, 1),
     "Jolly": (5, 3),
     "Calm": (4, 1),
+    "Quiet": (3, 5),
     "Serious": (-1, -1),
 }
 MEGA = {

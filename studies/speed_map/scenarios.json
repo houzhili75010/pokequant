@@ -1,0 +1,14 @@
+{
+  "base": ["无修正", {}, {}, false],
+  "wind": ["我方顺风", {"wind": true}, {}, false],
+  "both": ["双方顺风", {"wind": true}, {"wind": true}, false],
+  "opposing": ["对方顺风", {}, {"wind": true}, false],
+  "drop": ["我方降一级", {"stage": -1}, {}, false],
+  "web": ["我方顺风且降一级", {"wind": true, "stage": -1}, {}, false],
+  "tomb": ["对方降一级", {}, {"stage": -1}, false],
+  "paralysis": ["我方麻痹", {"paralysis": true}, {}, false],
+  "room": ["戏法空间", {}, {}, true],
+  "wind_room": ["我方顺风＋空间", {"wind": true}, {}, true],
+  "herb": ["我方轻装已触发", {"unburden": true}, {}, false],
+  "seed": ["对方轻装已触发", {}, {"unburden": true}, false]
+}

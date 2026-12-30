@@ -11,7 +11,7 @@ function pokemon(p) {
   if (p.ability && !gen.abilities.get(id(p.ability))) throw Error(p.ability);
   if (p.item && !gen.items.get(id(p.item))) throw Error(p.item);
   const mon = new calc.Pokemon(gen, p.species, {evs, nature:p.nature, ability:p.ability,
-    item:p.item, abilityOn:p.abilityOn, boosts:p.boosts, curHP:p.curHP});
+    item:p.item, abilityOn:p.abilityOn, boosts:p.boosts, curHP:p.curHP, status:p.status});
   if (p.curHP!==undefined && (p.curHP!==mon.curHP() || p.curHP<1)) throw Error('Invalid HP');
   return mon;
 }
