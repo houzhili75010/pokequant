@@ -1,0 +1,1148 @@
+[
+  {
+    "build": "B32",
+    "sp": [
+      2,
+      0,
+      0,
+      32,
+      0,
+      32
+    ],
+    "name": "固执双岩崩",
+    "direction": "承伤",
+    "input": {
+      "a": {
+        "species": "Garchomp",
+        "nature": "Adamant",
+        "ability": "Rough Skin",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "d": {
+        "species": "Charizard-Mega-Y",
+        "nature": "Modest",
+        "ability": "Drought",
+        "item": "Charizardite Y",
+        "sp": [
+          2,
+          0,
+          0,
+          32,
+          0,
+          32
+        ],
+        "moves": [
+          "Heat Wave",
+          "Weather Ball",
+          "Solar Beam",
+          "Protect"
+        ],
+        "curHP": 155
+      },
+      "move": "Rock Slide",
+      "targets": 2,
+      "field": {
+        "weather": "Sun"
+      }
+    },
+    "rolls": [
+      176,
+      176,
+      180,
+      180,
+      184,
+      184,
+      188,
+      188,
+      192,
+      192,
+      196,
+      196,
+      200,
+      200,
+      204,
+      208
+    ],
+    "hp": 155,
+    "maxhp": 155,
+    "atk": {
+      "hp": 185,
+      "atk": 200,
+      "def": 115,
+      "spa": 90,
+      "spd": 105,
+      "spe": 154
+    },
+    "def": {
+      "hp": 155,
+      "atk": 111,
+      "def": 98,
+      "spa": 232,
+      "spd": 135,
+      "spe": 152
+    },
+    "type": "Rock",
+    "power": 75,
+    "category": "Physical",
+    "modifiers": {
+      "attackerName": "Garchomp",
+      "moveName": "Rock Slide",
+      "defenderName": "Charizard-Mega-Y",
+      "isWonderRoom": false,
+      "HPEVs": "2 HP",
+      "attackEVs": "32+ Atk",
+      "defenseEVs": "0 Def",
+      "isBurned": false
+    },
+    "accuracy": 95,
+    "success": 0,
+    "ko": 16,
+    "unconditional": 0.05,
+    "remaining": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "chipToLoseGuarantee": 0
+  },
+  {
+    "build": "B32",
+    "sp": [
+      2,
+      0,
+      0,
+      32,
+      0,
+      32
+    ],
+    "name": "岩石封锁",
+    "direction": "承伤",
+    "input": {
+      "a": {
+        "species": "Sneasler",
+        "nature": "Adamant",
+        "ability": "Unburden",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "d": {
+        "species": "Charizard-Mega-Y",
+        "nature": "Modest",
+        "ability": "Drought",
+        "item": "Charizardite Y",
+        "sp": [
+          2,
+          0,
+          0,
+          32,
+          0,
+          32
+        ],
+        "moves": [
+          "Heat Wave",
+          "Weather Ball",
+          "Solar Beam",
+          "Protect"
+        ],
+        "curHP": 155
+      },
+      "move": "Rock Tomb",
+      "targets": 1,
+      "field": {
+        "weather": "Sun"
+      }
+    },
+    "rolls": [
+      184,
+      188,
+      188,
+      192,
+      192,
+      196,
+      200,
+      200,
+      204,
+      204,
+      208,
+      208,
+      212,
+      212,
+      216,
+      220
+    ],
+    "hp": 155,
+    "maxhp": 155,
+    "atk": {
+      "hp": 157,
+      "atk": 200,
+      "def": 80,
+      "spa": 54,
+      "spd": 100,
+      "spe": 172
+    },
+    "def": {
+      "hp": 155,
+      "atk": 111,
+      "def": 98,
+      "spa": 232,
+      "spd": 135,
+      "spe": 152
+    },
+    "type": "Rock",
+    "power": 60,
+    "category": "Physical",
+    "modifiers": {
+      "attackerName": "Sneasler",
+      "moveName": "Rock Tomb",
+      "defenderName": "Charizard-Mega-Y",
+      "isWonderRoom": false,
+      "HPEVs": "2 HP",
+      "attackEVs": "32+ Atk",
+      "defenseEVs": "0 Def",
+      "isBurned": false
+    },
+    "accuracy": 95,
+    "success": 0,
+    "ko": 16,
+    "unconditional": 0.05,
+    "remaining": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "chipToLoseGuarantee": 0
+  },
+  {
+    "build": "B32",
+    "sp": [
+      2,
+      0,
+      0,
+      32,
+      0,
+      32
+    ],
+    "name": "十万伏特",
+    "direction": "承伤",
+    "input": {
+      "a": {
+        "species": "Regieleki",
+        "nature": "Timid",
+        "ability": "Transistor",
+        "sp": [
+          2,
+          0,
+          0,
+          32,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "d": {
+        "species": "Charizard-Mega-Y",
+        "nature": "Modest",
+        "ability": "Drought",
+        "item": "Charizardite Y",
+        "sp": [
+          2,
+          0,
+          0,
+          32,
+          0,
+          32
+        ],
+        "moves": [
+          "Heat Wave",
+          "Weather Ball",
+          "Solar Beam",
+          "Protect"
+        ],
+        "curHP": 155
+      },
+      "move": "Thunderbolt",
+      "targets": 1,
+      "field": {
+        "weather": "Sun"
+      }
+    },
+    "rolls": [
+      152,
+      152,
+      156,
+      156,
+      158,
+      162,
+      162,
+      164,
+      164,
+      168,
+      170,
+      170,
+      174,
+      174,
+      176,
+      180
+    ],
+    "hp": 155,
+    "maxhp": 155,
+    "atk": {
+      "hp": 157,
+      "atk": 108,
+      "def": 70,
+      "spa": 152,
+      "spd": 70,
+      "spe": 277
+    },
+    "def": {
+      "hp": 155,
+      "atk": 111,
+      "def": 98,
+      "spa": 232,
+      "spd": 135,
+      "spe": 152
+    },
+    "type": "Electric",
+    "power": 90,
+    "category": "Special",
+    "modifiers": {
+      "attackerName": "Regieleki",
+      "moveName": "Thunderbolt",
+      "defenderName": "Charizard-Mega-Y",
+      "isWonderRoom": false,
+      "HPEVs": "2 HP",
+      "attackEVs": "32 SpA",
+      "attackerAbility": "Transistor",
+      "defenseEVs": "0 SpD",
+      "isBurned": false
+    },
+    "accuracy": 100,
+    "success": 2,
+    "ko": 14,
+    "unconditional": 0.125,
+    "remaining": [
+      3,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "chipToLoseGuarantee": 0
+  },
+  {
+    "build": "jaylun",
+    "sp": [
+      22,
+      0,
+      20,
+      11,
+      0,
+      13
+    ],
+    "name": "固执双岩崩",
+    "direction": "承伤",
+    "input": {
+      "a": {
+        "species": "Garchomp",
+        "nature": "Adamant",
+        "ability": "Rough Skin",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "d": {
+        "species": "Charizard-Mega-Y",
+        "nature": "Modest",
+        "ability": "Drought",
+        "item": "Charizardite Y",
+        "sp": [
+          22,
+          0,
+          20,
+          11,
+          0,
+          13
+        ],
+        "moves": [
+          "Heat Wave",
+          "Weather Ball",
+          "Solar Beam",
+          "Protect"
+        ],
+        "curHP": 175
+      },
+      "move": "Rock Slide",
+      "targets": 2,
+      "field": {
+        "weather": "Sun"
+      }
+    },
+    "rolls": [
+      144,
+      144,
+      148,
+      148,
+      152,
+      152,
+      156,
+      156,
+      156,
+      160,
+      160,
+      164,
+      164,
+      168,
+      168,
+      172
+    ],
+    "hp": 175,
+    "maxhp": 175,
+    "atk": {
+      "hp": 185,
+      "atk": 200,
+      "def": 115,
+      "spa": 90,
+      "spd": 105,
+      "spe": 154
+    },
+    "def": {
+      "hp": 175,
+      "atk": 111,
+      "def": 118,
+      "spa": 209,
+      "spd": 135,
+      "spe": 133
+    },
+    "type": "Rock",
+    "power": 75,
+    "category": "Physical",
+    "modifiers": {
+      "attackerName": "Garchomp",
+      "moveName": "Rock Slide",
+      "defenderName": "Charizard-Mega-Y",
+      "isWonderRoom": false,
+      "HPEVs": "22 HP",
+      "attackEVs": "32+ Atk",
+      "defenseEVs": "20 Def",
+      "isBurned": false
+    },
+    "accuracy": 95,
+    "success": 16,
+    "ko": 0,
+    "unconditional": 1.0,
+    "remaining": [
+      31,
+      31,
+      27,
+      27,
+      23,
+      23,
+      19,
+      19,
+      19,
+      15,
+      15,
+      11,
+      11,
+      7,
+      7,
+      3
+    ],
+    "chipToLoseGuarantee": 3
+  },
+  {
+    "build": "jaylun",
+    "sp": [
+      22,
+      0,
+      20,
+      11,
+      0,
+      13
+    ],
+    "name": "岩石封锁",
+    "direction": "承伤",
+    "input": {
+      "a": {
+        "species": "Sneasler",
+        "nature": "Adamant",
+        "ability": "Unburden",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "d": {
+        "species": "Charizard-Mega-Y",
+        "nature": "Modest",
+        "ability": "Drought",
+        "item": "Charizardite Y",
+        "sp": [
+          22,
+          0,
+          20,
+          11,
+          0,
+          13
+        ],
+        "moves": [
+          "Heat Wave",
+          "Weather Ball",
+          "Solar Beam",
+          "Protect"
+        ],
+        "curHP": 175
+      },
+      "move": "Rock Tomb",
+      "targets": 1,
+      "field": {
+        "weather": "Sun"
+      }
+    },
+    "rolls": [
+      156,
+      156,
+      160,
+      160,
+      160,
+      164,
+      164,
+      168,
+      168,
+      172,
+      172,
+      176,
+      176,
+      180,
+      180,
+      184
+    ],
+    "hp": 175,
+    "maxhp": 175,
+    "atk": {
+      "hp": 157,
+      "atk": 200,
+      "def": 80,
+      "spa": 54,
+      "spd": 100,
+      "spe": 172
+    },
+    "def": {
+      "hp": 175,
+      "atk": 111,
+      "def": 118,
+      "spa": 209,
+      "spd": 135,
+      "spe": 133
+    },
+    "type": "Rock",
+    "power": 60,
+    "category": "Physical",
+    "modifiers": {
+      "attackerName": "Sneasler",
+      "moveName": "Rock Tomb",
+      "defenderName": "Charizard-Mega-Y",
+      "isWonderRoom": false,
+      "HPEVs": "22 HP",
+      "attackEVs": "32+ Atk",
+      "defenseEVs": "20 Def",
+      "isBurned": false
+    },
+    "accuracy": 95,
+    "success": 11,
+    "ko": 5,
+    "unconditional": 0.703125,
+    "remaining": [
+      19,
+      19,
+      15,
+      15,
+      15,
+      11,
+      11,
+      7,
+      7,
+      3,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "chipToLoseGuarantee": 0
+  },
+  {
+    "build": "jaylun",
+    "sp": [
+      22,
+      0,
+      20,
+      11,
+      0,
+      13
+    ],
+    "name": "十万伏特",
+    "direction": "承伤",
+    "input": {
+      "a": {
+        "species": "Regieleki",
+        "nature": "Timid",
+        "ability": "Transistor",
+        "sp": [
+          2,
+          0,
+          0,
+          32,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "d": {
+        "species": "Charizard-Mega-Y",
+        "nature": "Modest",
+        "ability": "Drought",
+        "item": "Charizardite Y",
+        "sp": [
+          22,
+          0,
+          20,
+          11,
+          0,
+          13
+        ],
+        "moves": [
+          "Heat Wave",
+          "Weather Ball",
+          "Solar Beam",
+          "Protect"
+        ],
+        "curHP": 175
+      },
+      "move": "Thunderbolt",
+      "targets": 1,
+      "field": {
+        "weather": "Sun"
+      }
+    },
+    "rolls": [
+      152,
+      152,
+      156,
+      156,
+      158,
+      162,
+      162,
+      164,
+      164,
+      168,
+      170,
+      170,
+      174,
+      174,
+      176,
+      180
+    ],
+    "hp": 175,
+    "maxhp": 175,
+    "atk": {
+      "hp": 157,
+      "atk": 108,
+      "def": 70,
+      "spa": 152,
+      "spd": 70,
+      "spe": 277
+    },
+    "def": {
+      "hp": 175,
+      "atk": 111,
+      "def": 118,
+      "spa": 209,
+      "spd": 135,
+      "spe": 133
+    },
+    "type": "Electric",
+    "power": 90,
+    "category": "Special",
+    "modifiers": {
+      "attackerName": "Regieleki",
+      "moveName": "Thunderbolt",
+      "defenderName": "Charizard-Mega-Y",
+      "isWonderRoom": false,
+      "HPEVs": "22 HP",
+      "attackEVs": "32 SpA",
+      "attackerAbility": "Transistor",
+      "defenseEVs": "0 SpD",
+      "isBurned": false
+    },
+    "accuracy": 100,
+    "success": 14,
+    "ko": 2,
+    "unconditional": 0.875,
+    "remaining": [
+      23,
+      23,
+      19,
+      19,
+      17,
+      13,
+      13,
+      11,
+      11,
+      7,
+      5,
+      5,
+      1,
+      1,
+      0,
+      0
+    ],
+    "chipToLoseGuarantee": 0
+  },
+  {
+    "build": "tweak",
+    "sp": [
+      24,
+      0,
+      17,
+      11,
+      1,
+      13
+    ],
+    "name": "固执双岩崩",
+    "direction": "承伤",
+    "input": {
+      "a": {
+        "species": "Garchomp",
+        "nature": "Adamant",
+        "ability": "Rough Skin",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "d": {
+        "species": "Charizard-Mega-Y",
+        "nature": "Modest",
+        "ability": "Drought",
+        "item": "Charizardite Y",
+        "sp": [
+          24,
+          0,
+          17,
+          11,
+          1,
+          13
+        ],
+        "moves": [
+          "Heat Wave",
+          "Weather Ball",
+          "Solar Beam",
+          "Protect"
+        ],
+        "curHP": 177
+      },
+      "move": "Rock Slide",
+      "targets": 2,
+      "field": {
+        "weather": "Sun"
+      }
+    },
+    "rolls": [
+      148,
+      148,
+      152,
+      152,
+      156,
+      156,
+      160,
+      160,
+      160,
+      164,
+      164,
+      168,
+      168,
+      172,
+      172,
+      176
+    ],
+    "hp": 177,
+    "maxhp": 177,
+    "atk": {
+      "hp": 185,
+      "atk": 200,
+      "def": 115,
+      "spa": 90,
+      "spd": 105,
+      "spe": 154
+    },
+    "def": {
+      "hp": 177,
+      "atk": 111,
+      "def": 115,
+      "spa": 209,
+      "spd": 136,
+      "spe": 133
+    },
+    "type": "Rock",
+    "power": 75,
+    "category": "Physical",
+    "modifiers": {
+      "attackerName": "Garchomp",
+      "moveName": "Rock Slide",
+      "defenderName": "Charizard-Mega-Y",
+      "isWonderRoom": false,
+      "HPEVs": "24 HP",
+      "attackEVs": "32+ Atk",
+      "defenseEVs": "17 Def",
+      "isBurned": false
+    },
+    "accuracy": 95,
+    "success": 16,
+    "ko": 0,
+    "unconditional": 1.0,
+    "remaining": [
+      29,
+      29,
+      25,
+      25,
+      21,
+      21,
+      17,
+      17,
+      17,
+      13,
+      13,
+      9,
+      9,
+      5,
+      5,
+      1
+    ],
+    "chipToLoseGuarantee": 1
+  },
+  {
+    "build": "tweak",
+    "sp": [
+      24,
+      0,
+      17,
+      11,
+      1,
+      13
+    ],
+    "name": "岩石封锁",
+    "direction": "承伤",
+    "input": {
+      "a": {
+        "species": "Sneasler",
+        "nature": "Adamant",
+        "ability": "Unburden",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "d": {
+        "species": "Charizard-Mega-Y",
+        "nature": "Modest",
+        "ability": "Drought",
+        "item": "Charizardite Y",
+        "sp": [
+          24,
+          0,
+          17,
+          11,
+          1,
+          13
+        ],
+        "moves": [
+          "Heat Wave",
+          "Weather Ball",
+          "Solar Beam",
+          "Protect"
+        ],
+        "curHP": 177
+      },
+      "move": "Rock Tomb",
+      "targets": 1,
+      "field": {
+        "weather": "Sun"
+      }
+    },
+    "rolls": [
+      156,
+      160,
+      160,
+      164,
+      164,
+      168,
+      168,
+      172,
+      172,
+      176,
+      176,
+      180,
+      180,
+      184,
+      184,
+      188
+    ],
+    "hp": 177,
+    "maxhp": 177,
+    "atk": {
+      "hp": 157,
+      "atk": 200,
+      "def": 80,
+      "spa": 54,
+      "spd": 100,
+      "spe": 172
+    },
+    "def": {
+      "hp": 177,
+      "atk": 111,
+      "def": 115,
+      "spa": 209,
+      "spd": 136,
+      "spe": 133
+    },
+    "type": "Rock",
+    "power": 60,
+    "category": "Physical",
+    "modifiers": {
+      "attackerName": "Sneasler",
+      "moveName": "Rock Tomb",
+      "defenderName": "Charizard-Mega-Y",
+      "isWonderRoom": false,
+      "HPEVs": "24 HP",
+      "attackEVs": "32+ Atk",
+      "defenseEVs": "17 Def",
+      "isBurned": false
+    },
+    "accuracy": 95,
+    "success": 11,
+    "ko": 5,
+    "unconditional": 0.703125,
+    "remaining": [
+      21,
+      17,
+      17,
+      13,
+      13,
+      9,
+      9,
+      5,
+      5,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "chipToLoseGuarantee": 0
+  },
+  {
+    "build": "tweak",
+    "sp": [
+      24,
+      0,
+      17,
+      11,
+      1,
+      13
+    ],
+    "name": "十万伏特",
+    "direction": "承伤",
+    "input": {
+      "a": {
+        "species": "Regieleki",
+        "nature": "Timid",
+        "ability": "Transistor",
+        "sp": [
+          2,
+          0,
+          0,
+          32,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "d": {
+        "species": "Charizard-Mega-Y",
+        "nature": "Modest",
+        "ability": "Drought",
+        "item": "Charizardite Y",
+        "sp": [
+          24,
+          0,
+          17,
+          11,
+          1,
+          13
+        ],
+        "moves": [
+          "Heat Wave",
+          "Weather Ball",
+          "Solar Beam",
+          "Protect"
+        ],
+        "curHP": 177
+      },
+      "move": "Thunderbolt",
+      "targets": 1,
+      "field": {
+        "weather": "Sun"
+      }
+    },
+    "rolls": [
+      150,
+      150,
+      152,
+      152,
+      156,
+      158,
+      158,
+      162,
+      162,
+      164,
+      168,
+      168,
+      170,
+      170,
+      174,
+      176
+    ],
+    "hp": 177,
+    "maxhp": 177,
+    "atk": {
+      "hp": 157,
+      "atk": 108,
+      "def": 70,
+      "spa": 152,
+      "spd": 70,
+      "spe": 277
+    },
+    "def": {
+      "hp": 177,
+      "atk": 111,
+      "def": 115,
+      "spa": 209,
+      "spd": 136,
+      "spe": 133
+    },
+    "type": "Electric",
+    "power": 90,
+    "category": "Special",
+    "modifiers": {
+      "attackerName": "Regieleki",
+      "moveName": "Thunderbolt",
+      "defenderName": "Charizard-Mega-Y",
+      "isWonderRoom": false,
+      "HPEVs": "24 HP",
+      "attackEVs": "32 SpA",
+      "attackerAbility": "Transistor",
+      "defenseEVs": "1 SpD",
+      "isBurned": false
+    },
+    "accuracy": 100,
+    "success": 16,
+    "ko": 0,
+    "unconditional": 1.0,
+    "remaining": [
+      27,
+      27,
+      25,
+      25,
+      21,
+      19,
+      19,
+      15,
+      15,
+      13,
+      9,
+      9,
+      7,
+      7,
+      3,
+      1
+    ],
+    "chipToLoseGuarantee": 1
+  }
+]

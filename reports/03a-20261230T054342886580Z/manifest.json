@@ -1,0 +1,92 @@
+{
+  "id": "03a-20261230T054342886580Z",
+  "time": "2026-12-30T05:43:42.886580+00:00",
+  "git": {
+    "commit": "721bad934ad71f39101bcf4a7a2ccc72da30678c",
+    "dirty": false,
+    "changed_entries": 0
+  },
+  "engine": "1c8d037b818862259d3debbf4ac4ee363b9d8a7a",
+  "engine_sha256": "38d77eaf11f9db189de402d204b96e00151daf0b4abc75666f731482a4ab3b62",
+  "python": "3.12.14",
+  "node": "v24.22.3",
+  "tests": 9,
+  "input_hashes": {
+    "data/teams/jaylun.json": "77007047853228578e61485c46c1ebc608cf26e51788ef7b62c246e92df26014",
+    "pokequant/__init__.py": "98c00b287ffc946136c314d27a0f6c5dd050213df69bf49be0b85332c54c56ff",
+    "pokequant/__main__.py": "e1774526543871e56105bffe539bb2f1aab3cf3e4c3cdd34b04375162fcfd34f",
+    "pokequant/api.py": "23166cc3c63b559189b9e0005d06194b9c54f94f60902040f8f50878f5b43a54",
+    "pokequant/bridge.cjs": "fa67a800752790ce1d726535d469fdd6c202a5f831ed9abb62640ec1054893a7",
+    "pokequant/coverage.py": "5b673cdc07d7b3284c2cded1cbf19b39c79525568c3b22e809b8e32ade3da938",
+    "pokequant/engine.py": "84b09b8be2ae90c749c7144f0425f047955c3c5c78b8d28ba7b0ee0226dc6561",
+    "pokequant/io.py": "4f335aa54a811e8f70130ad5624cdc9d0ba371c2e4bf2d14b7a540b51415a27e",
+    "pokequant/pokedb.py": "d38b366f375bad423df66905ccddc0a1292b6e672323f0d73ca9a415a61d57b7",
+    "pokequant/rules.py": "22334d9ecf620c32a3c3e6f515d024510c35ede6f7ae95e8ff043f4897ef2086",
+    "pokequant/survival.py": "7c965ef0f556b44c14d898a51f870c7cd843953411d8a650ba8ec297b663dc92",
+    "studies/beat_the_32/03a.json": "808680337467e1d179ef718b576861c41176a01c804392bfd506a4dec1f955c2",
+    "studies/beat_the_32/__init__.py": "1441c8f3f20935125828998a092421fee98d0d04198e8fbf106c4b8043697fe9",
+    "studies/beat_the_32/analysis.py": "a41798eee275476dbdaed3994083a886ecbdecfc84525b5cb6a7cc5fc5509287",
+    "studies/beat_the_32/chart.py": "23e140a17364721db0b56ec4b1c76906302dae8eeb59395b0b97565f3883989c",
+    "studies/beat_the_32/checks.py": "9905aea3b90a11207570ad0b30e79cd543a9bf1d6b966aa116d6ea38fbae508a",
+    "studies/beat_the_32/conditional.py": "04962ed6c99464948d342efe5bd89bd76a8bb771bf00328b589768a469463ed5",
+    "studies/beat_the_32/conditional_report.py": "fc453717eb739e27a71845a968e9d8caa3c2b2db9eef77c546491a817d1f7c85",
+    "studies/beat_the_32/matrix.py": "34b61b6c118b8f82645100821187387eb4b7e81ef7492e8a414492bf39249233",
+    "studies/beat_the_32/p0/manifest.json": "0419db3f8e9a36b04fbcf5f98c97661cb287d7595c91dbaee12d05df806d5acc",
+    "studies/beat_the_32/p0/rolls.jsonl": "f0b5829349c91d09ab01da776d441f43a991efaafba9f5f1d0568ae516675948",
+    "studies/beat_the_32/protocol.py": "4ea996dcdb48adc57eeb85f381efa824d3053ad4ddf2d2e5df09ffa95f7bc44a",
+    "studies/beat_the_32/publish.py": "2a2722a858e3fec662fdc153794d72fd498404d13b5f7afb3b359f398d3676b5",
+    "studies/beat_the_32/report.py": "58ee3a2af6b20d2da27fdff67f5346cf7673fe28d2432c3c2903105d19688f38",
+    "studies/beat_the_32/run.py": "1edd1c090795c03b92f18fbc77fff6c41d781353d3463536f83398f54fdab761",
+    "studies/beat_the_32/search.py": "d62a701c98a738fbf2e874f77bcbe2da665c76172ed344ff75ad2f5651b39643",
+    "tests/test_conditional.py": "740842d49f65950d7eab93d6e7e56e7b9487a0ca0dc5024c052e8c933290778e"
+  },
+  "panels": {
+    "B32": {
+      "hp": 155,
+      "atk": 111,
+      "def": 98,
+      "spa": 232,
+      "spd": 135,
+      "spe": 152
+    },
+    "jaylun": {
+      "hp": 175,
+      "atk": 111,
+      "def": 118,
+      "spa": 209,
+      "spd": 135,
+      "spe": 133
+    },
+    "tweak": {
+      "hp": 177,
+      "atk": 111,
+      "def": 115,
+      "spa": 209,
+      "spd": 136,
+      "spe": 133
+    }
+  },
+  "audit": {
+    "space": 586680,
+    "爽朗双岩崩": {
+      "d": 22,
+      "count_at_minimum": 40
+    },
+    "固执双岩崩": {
+      "d": 33,
+      "count_at_minimum": 19
+    }
+  },
+  "command": "python -m pokequant survival --offline",
+  "artifacts": {
+    "curves.csv": "e2595845f16b6696db8270ba03e9eaffb7fdf86fbdc7c7ced99dca0e07d939d8",
+    "examples.csv": "f2ef8f7f05297e0a916dd4f1df4fdca8c67846eb7e3b351f9df71e962c0248fa",
+    "handoff.md": "4f627ee4aad77e545177f349202f261ae47a1fdede4b3a5a471b7660cf47d579",
+    "inputs.json": "238d0b156ef1c696ed60b1ca7abac2aff462130976c66ec45b75d5fe9bce0d06",
+    "intervals.csv": "d9dece75ce83264236c71e0b3f2bdff0e023aa05491fe85fcb788aff79dbc592",
+    "models.csv": "708732b2f40f835a2b6e23a88fb3a2356ae2d58e7fc0bfb6f886c67b0d869f81",
+    "report.md": "09da323c5a61f12cfd623cd2ba687b4f7edc835e91efdfc88243be72db27f5b0",
+    "survival.svg": "974d4117241cf2bc03b1bf4103e87a6ce5da3f567b6c3a88163fd95187145471",
+    "thresholds.csv": "7b79dd54fb9b48868979f5bf58aa81230ac006cd89a4b727939a4ff985efc5fb"
+  }
+}

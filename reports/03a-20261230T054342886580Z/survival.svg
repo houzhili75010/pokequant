@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 1000" width="1160" height="1000">
+<title>喷火龙 Y 受击前 HP 占比与命中后存活概率</title>
+<rect width="1160" height="1000" fill="#f4f6f8"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#142e42">
+<text x="32" y="42" font-size="27" text-anchor="start" fill="#142e42" font-weight="700">喷火龙 Y　受击前血量与存活率</text>
+<text x="32" y="73" font-size="16" text-anchor="start" fill="#142e42" font-weight="400">M-D 双打　/　一次命中、无暴击　/　阶梯按实际整数 HP 计算</text>
+<text x="745" y="48" font-size="18" text-anchor="start" fill="#64738d" font-weight="700">B32 · 155</text>
+<text x="878" y="48" font-size="18" text-anchor="start" fill="#086bba" font-weight="700">原配 · 175</text>
+<text x="1011" y="48" font-size="18" text-anchor="start" fill="#bf470e" font-weight="700">微调 · 177</text>
+<rect x="22" y="95" rx="10" width="1116" height="269" fill="white"/>
+<text x="44" y="125" font-size="18" text-anchor="start" fill="#142e42" font-weight="700">01　固执双岩崩</text>
+<text x="837" y="125" font-size="16" text-anchor="start" fill="#142e42" font-weight="600">固定削血对照 · 存活档 / 16</text>
+<text x="88" y="324.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">0% </text>
+<path d="M102,319.0 L792,319.0" stroke="#dbe3e9" fill="none"/>
+<text x="88" y="282.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">25% </text>
+<path d="M102,277.0 L792,277.0" stroke="#dbe3e9" fill="none"/>
+<text x="88" y="240.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">50% </text>
+<path d="M102,235.0 L792,235.0" stroke="#dbe3e9" fill="none"/>
+<text x="88" y="198.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">75% </text>
+<path d="M102,193.0 L792,193.0" stroke="#dbe3e9" fill="none"/>
+<text x="88" y="156.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">100% </text>
+<path d="M102,151.0 L792,151.0" stroke="#dbe3e9" fill="none"/>
+<path d="M102.0,151 L102.0,319" stroke="#dbe3e9" fill="none"/>
+<text x="102.0" y="344" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">75%</text>
+<path d="M240.0000000000001,151 L240.0000000000001,319" stroke="#dbe3e9" fill="none"/>
+<text x="240.0000000000001" y="344" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">80%</text>
+<path d="M377.99999999999994,151 L377.99999999999994,319" stroke="#dbe3e9" fill="none"/>
+<text x="377.99999999999994" y="344" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">85%</text>
+<path d="M516.0,151 L516.0,319" stroke="#dbe3e9" fill="none"/>
+<text x="516.0" y="344" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">90%</text>
+<path d="M653.9999999999999,151 L653.9999999999999,319" stroke="#dbe3e9" fill="none"/>
+<text x="653.9999999999999" y="344" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">95%</text>
+<path d="M792.0,151 L792.0,319" stroke="#dbe3e9" fill="none"/>
+<text x="792.0" y="344" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">100%</text>
+<path d="M102 319.0 H792" fill="none" stroke="#64738d" stroke-width="6" />
+<circle cx="792" cy="319.0" r="6.0" fill="#64738d"/>
+<text x="837" y="210" font-size="16" text-anchor="start" fill="#64738d" font-weight="600">B32</text>
+<text x="935" y="172" font-size="15" text-anchor="middle" fill="#142e42" font-weight="400">满血</text>
+<text x="935" y="210" font-size="18" text-anchor="middle" fill="#64738d" font-weight="600">0</text>
+<text x="989" y="172" font-size="15" text-anchor="middle" fill="#142e42" font-weight="400">−1</text>
+<text x="989" y="210" font-size="18" text-anchor="middle" fill="#64738d" font-weight="600">0</text>
+<text x="1043" y="172" font-size="15" text-anchor="middle" fill="#142e42" font-weight="400">−3</text>
+<text x="1043" y="210" font-size="18" text-anchor="middle" fill="#64738d" font-weight="600">0</text>
+<text x="1097" y="172" font-size="15" text-anchor="middle" fill="#142e42" font-weight="400">−5</text>
+<text x="1097" y="210" font-size="18" text-anchor="middle" fill="#64738d" font-weight="600">0</text>
+<path d="M102 319.0 H318.8571 V298.0 H381.9429 V277.0 H445.0286 V256.0 H508.1143 V224.5 H571.2000 V203.5 H634.2857 V182.5 H697.3714 V161.5 H760.4571 V151.0 H792" fill="none" stroke="#086bba" stroke-width="4" />
+<circle cx="792" cy="151.0" r="4.5" fill="#086bba"/>
+<text x="837" y="250" font-size="16" text-anchor="start" fill="#086bba" font-weight="600">原配</text>
+<text x="935" y="250" font-size="18" text-anchor="middle" fill="#086bba" font-weight="600">16</text>
+<text x="989" y="250" font-size="18" text-anchor="middle" fill="#086bba" font-weight="600">16</text>
+<text x="1043" y="250" font-size="18" text-anchor="middle" fill="#086bba" font-weight="600">15</text>
+<text x="1097" y="250" font-size="18" text-anchor="middle" fill="#086bba" font-weight="600">15</text>
+<path d="M102 319.0 H355.3898 V298.0 H417.7627 V277.0 H480.1356 V256.0 H542.5085 V224.5 H604.8814 V203.5 H667.2542 V182.5 H729.6271 V161.5 H792.0000 V151.0 H792" fill="none" stroke="#bf470e" stroke-width="2.6" stroke-dasharray="7 4"/>
+<circle cx="792" cy="151.0" r="3.0" fill="#bf470e"/>
+<text x="837" y="290" font-size="16" text-anchor="start" fill="#bf470e" font-weight="600">微调</text>
+<text x="935" y="290" font-size="18" text-anchor="middle" fill="#bf470e" font-weight="600">16</text>
+<text x="989" y="290" font-size="18" text-anchor="middle" fill="#bf470e" font-weight="600">15</text>
+<text x="1043" y="290" font-size="18" text-anchor="middle" fill="#bf470e" font-weight="600">15</text>
+<text x="1097" y="290" font-size="18" text-anchor="middle" fill="#bf470e" font-weight="600">13</text>
+<path d="M830,185 L1116,185" stroke="#dbe3e9" fill="none"/>
+<rect x="22" y="378" rx="10" width="1116" height="269" fill="white"/>
+<text x="44" y="408" font-size="18" text-anchor="start" fill="#142e42" font-weight="700">02　岩石封锁</text>
+<text x="837" y="408" font-size="16" text-anchor="start" fill="#142e42" font-weight="600">固定削血对照 · 存活档 / 16</text>
+<text x="88" y="607.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">0% </text>
+<path d="M102,602.0 L792,602.0" stroke="#dbe3e9" fill="none"/>
+<text x="88" y="565.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">25% </text>
+<path d="M102,560.0 L792,560.0" stroke="#dbe3e9" fill="none"/>
+<text x="88" y="523.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">50% </text>
+<path d="M102,518.0 L792,518.0" stroke="#dbe3e9" fill="none"/>
+<text x="88" y="481.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">75% </text>
+<path d="M102,476.0 L792,476.0" stroke="#dbe3e9" fill="none"/>
+<text x="88" y="439.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">100% </text>
+<path d="M102,434.0 L792,434.0" stroke="#dbe3e9" fill="none"/>
+<path d="M102.0,434 L102.0,602" stroke="#dbe3e9" fill="none"/>
+<text x="102.0" y="627" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">75%</text>
+<path d="M240.0000000000001,434 L240.0000000000001,602" stroke="#dbe3e9" fill="none"/>
+<text x="240.0000000000001" y="627" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">80%</text>
+<path d="M377.99999999999994,434 L377.99999999999994,602" stroke="#dbe3e9" fill="none"/>
+<text x="377.99999999999994" y="627" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">85%</text>
+<path d="M516.0,434 L516.0,602" stroke="#dbe3e9" fill="none"/>
+<text x="516.0" y="627" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">90%</text>
+<path d="M653.9999999999999,434 L653.9999999999999,602" stroke="#dbe3e9" fill="none"/>
+<text x="653.9999999999999" y="627" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">95%</text>
+<path d="M792.0,434 L792.0,602" stroke="#dbe3e9" fill="none"/>
+<text x="792.0" y="627" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">100%</text>
+<path d="M102 602.0 H792" fill="none" stroke="#64738d" stroke-width="6" />
+<circle cx="792" cy="602.0" r="6.0" fill="#64738d"/>
+<text x="837" y="493" font-size="16" text-anchor="start" fill="#64738d" font-weight="600">B32</text>
+<text x="935" y="455" font-size="15" text-anchor="middle" fill="#142e42" font-weight="400">满血</text>
+<text x="935" y="493" font-size="18" text-anchor="middle" fill="#64738d" font-weight="600">0</text>
+<text x="989" y="455" font-size="15" text-anchor="middle" fill="#142e42" font-weight="400">−1</text>
+<text x="989" y="493" font-size="18" text-anchor="middle" fill="#64738d" font-weight="600">0</text>
+<text x="1043" y="455" font-size="15" text-anchor="middle" fill="#142e42" font-weight="400">−3</text>
+<text x="1043" y="493" font-size="18" text-anchor="middle" fill="#64738d" font-weight="600">0</text>
+<text x="1097" y="455" font-size="15" text-anchor="middle" fill="#142e42" font-weight="400">−5</text>
+<text x="1097" y="493" font-size="18" text-anchor="middle" fill="#64738d" font-weight="600">0</text>
+<path d="M102 602.0 H508.1143 V581.0 H571.2000 V549.5 H634.2857 V528.5 H697.3714 V507.5 H760.4571 V486.5 H792" fill="none" stroke="#086bba" stroke-width="4" />
+<circle cx="792" cy="486.5" r="4.5" fill="#086bba"/>
+<text x="837" y="533" font-size="16" text-anchor="start" fill="#086bba" font-weight="600">原配</text>
+<text x="935" y="533" font-size="18" text-anchor="middle" fill="#086bba" font-weight="600">11</text>
+<text x="989" y="533" font-size="18" text-anchor="middle" fill="#086bba" font-weight="600">11</text>
+<text x="1043" y="533" font-size="18" text-anchor="middle" fill="#086bba" font-weight="600">9</text>
+<text x="1097" y="533" font-size="18" text-anchor="middle" fill="#086bba" font-weight="600">9</text>
+<path d="M102 602.0 H480.1356 V591.5 H542.5085 V570.5 H604.8814 V549.5 H667.2542 V528.5 H729.6271 V507.5 H792.0000 V486.5 H792" fill="none" stroke="#bf470e" stroke-width="2.6" stroke-dasharray="7 4"/>
+<circle cx="792" cy="486.5" r="3.0" fill="#bf470e"/>
+<text x="837" y="573" font-size="16" text-anchor="start" fill="#bf470e" font-weight="600">微调</text>
+<text x="935" y="573" font-size="18" text-anchor="middle" fill="#bf470e" font-weight="600">11</text>
+<text x="989" y="573" font-size="18" text-anchor="middle" fill="#bf470e" font-weight="600">9</text>
+<text x="1043" y="573" font-size="18" text-anchor="middle" fill="#bf470e" font-weight="600">9</text>
+<text x="1097" y="573" font-size="18" text-anchor="middle" fill="#bf470e" font-weight="600">7</text>
+<path d="M830,468 L1116,468" stroke="#dbe3e9" fill="none"/>
+<rect x="22" y="661" rx="10" width="1116" height="269" fill="white"/>
+<text x="44" y="691" font-size="18" text-anchor="start" fill="#142e42" font-weight="700">03　十万伏特</text>
+<text x="837" y="691" font-size="16" text-anchor="start" fill="#142e42" font-weight="600">固定削血对照 · 存活档 / 16</text>
+<text x="88" y="890.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">0% </text>
+<path d="M102,885.0 L792,885.0" stroke="#dbe3e9" fill="none"/>
+<text x="88" y="848.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">25% </text>
+<path d="M102,843.0 L792,843.0" stroke="#dbe3e9" fill="none"/>
+<text x="88" y="806.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">50% </text>
+<path d="M102,801.0 L792,801.0" stroke="#dbe3e9" fill="none"/>
+<text x="88" y="764.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">75% </text>
+<path d="M102,759.0 L792,759.0" stroke="#dbe3e9" fill="none"/>
+<text x="88" y="722.0" font-size="14" text-anchor="end" fill="#142e42" font-weight="400">100% </text>
+<path d="M102,717.0 L792,717.0" stroke="#dbe3e9" fill="none"/>
+<path d="M102.0,717 L102.0,885" stroke="#dbe3e9" fill="none"/>
+<text x="102.0" y="910" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">75%</text>
+<path d="M240.0000000000001,717 L240.0000000000001,885" stroke="#dbe3e9" fill="none"/>
+<text x="240.0000000000001" y="910" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">80%</text>
+<path d="M377.99999999999994,717 L377.99999999999994,885" stroke="#dbe3e9" fill="none"/>
+<text x="377.99999999999994" y="910" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">85%</text>
+<path d="M516.0,717 L516.0,885" stroke="#dbe3e9" fill="none"/>
+<text x="516.0" y="910" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">90%</text>
+<path d="M653.9999999999999,717 L653.9999999999999,885" stroke="#dbe3e9" fill="none"/>
+<text x="653.9999999999999" y="910" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">95%</text>
+<path d="M792.0,717 L792.0,885" stroke="#dbe3e9" fill="none"/>
+<text x="792.0" y="910" font-size="14" text-anchor="middle" fill="#142e42" font-weight="400">100%</text>
+<path d="M102 885.0 H756.3871 V864.0 H792" fill="none" stroke="#64738d" stroke-width="6" />
+<circle cx="792" cy="864.0" r="6.0" fill="#64738d"/>
+<text x="837" y="776" font-size="16" text-anchor="start" fill="#64738d" font-weight="600">B32</text>
+<text x="935" y="738" font-size="15" text-anchor="middle" fill="#142e42" font-weight="400">满血</text>
+<text x="935" y="776" font-size="18" text-anchor="middle" fill="#64738d" font-weight="600">2</text>
+<text x="989" y="738" font-size="15" text-anchor="middle" fill="#142e42" font-weight="400">−1</text>
+<text x="989" y="776" font-size="18" text-anchor="middle" fill="#64738d" font-weight="600">2</text>
+<text x="1043" y="738" font-size="15" text-anchor="middle" fill="#142e42" font-weight="400">−3</text>
+<text x="1043" y="776" font-size="18" text-anchor="middle" fill="#64738d" font-weight="600">0</text>
+<text x="1097" y="738" font-size="15" text-anchor="middle" fill="#142e42" font-weight="400">−5</text>
+<text x="1097" y="776" font-size="18" text-anchor="middle" fill="#64738d" font-weight="600">0</text>
+<path d="M102 885.0 H445.0286 V864.0 H508.1143 V843.0 H539.6571 V832.5 H602.7429 V811.5 H634.2857 V790.5 H697.3714 V780.0 H728.9143 V759.0 H792.0000 V738.0 H792" fill="none" stroke="#086bba" stroke-width="4" />
+<circle cx="792" cy="738.0" r="4.5" fill="#086bba"/>
+<text x="837" y="816" font-size="16" text-anchor="start" fill="#086bba" font-weight="600">原配</text>
+<text x="935" y="816" font-size="18" text-anchor="middle" fill="#086bba" font-weight="600">14</text>
+<text x="989" y="816" font-size="18" text-anchor="middle" fill="#086bba" font-weight="600">12</text>
+<text x="1043" y="816" font-size="18" text-anchor="middle" fill="#086bba" font-weight="600">12</text>
+<text x="1097" y="816" font-size="18" text-anchor="middle" fill="#086bba" font-weight="600">10</text>
+<path d="M102 885.0 H386.5763 V864.0 H417.7627 V843.0 H480.1356 V832.5 H511.3220 V811.5 H573.6949 V790.5 H604.8814 V780.0 H667.2542 V759.0 H698.4407 V738.0 H760.8136 V727.5 H792.0000 V717.0 H792" fill="none" stroke="#bf470e" stroke-width="2.6" stroke-dasharray="7 4"/>
+<circle cx="792" cy="717.0" r="3.0" fill="#bf470e"/>
+<text x="837" y="856" font-size="16" text-anchor="start" fill="#bf470e" font-weight="600">微调</text>
+<text x="935" y="856" font-size="18" text-anchor="middle" fill="#bf470e" font-weight="600">16</text>
+<text x="989" y="856" font-size="18" text-anchor="middle" fill="#bf470e" font-weight="600">15</text>
+<text x="1043" y="856" font-size="18" text-anchor="middle" fill="#bf470e" font-weight="600">14</text>
+<text x="1097" y="856" font-size="18" text-anchor="middle" fill="#bf470e" font-weight="600">14</text>
+<path d="M830,751 L1116,751" stroke="#dbe3e9" fill="none"/>
+<text x="34" y="971" font-size="16" text-anchor="start" fill="#142e42" font-weight="400">横轴为剩余比例 h，当前 HP = ⌊h × 满血⌋。橙色虚线为微调。重叠时看右表，满血端点单列。</text>
+</g></svg>
