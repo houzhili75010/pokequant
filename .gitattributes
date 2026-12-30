@@ -1,0 +1,5 @@
+* text=auto eol=lf
+data/raw/** -text
+vendor/*.zip binary
+studies/beat_the_32/p0/** -text
+reports/** -text

@@ -1,0 +1,136 @@
+{
+  "id": "jaylun_9n8hv7ldy6",
+  "format": "champions_doubles_6pick4",
+  "regulation": "M-D",
+  "level": 50,
+  "sp_order": [
+    "hp",
+    "atk",
+    "def",
+    "spa",
+    "spd",
+    "spe"
+  ],
+  "team": [
+    {
+      "species": "Whimsicott",
+      "nature": "Timid",
+      "ability": "Prankster",
+      "item": "Focus Sash",
+      "sp": [
+        0,
+        0,
+        1,
+        32,
+        1,
+        32
+      ],
+      "moves": [
+        "Tailwind",
+        "Encore",
+        "Moonblast",
+        "Protect"
+      ]
+    },
+    {
+      "species": "Regidrago",
+      "nature": "Modest",
+      "ability": "Dragon's Maw",
+      "item": "Dragon Fang",
+      "sp": [
+        0,
+        0,
+        1,
+        32,
+        1,
+        32
+      ],
+      "moves": [
+        "Dragon Energy",
+        "Earth Power",
+        "Draco Meteor",
+        "Protect"
+      ]
+    },
+    {
+      "species": "Charizard",
+      "nature": "Modest",
+      "ability": "Blaze",
+      "item": "Charizardite Y",
+      "sp": [
+        22,
+        0,
+        20,
+        11,
+        0,
+        13
+      ],
+      "moves": [
+        "Heat Wave",
+        "Weather Ball",
+        "Solar Beam",
+        "Protect"
+      ]
+    },
+    {
+      "species": "Sneasler",
+      "nature": "Adamant",
+      "ability": "Unburden",
+      "item": "White Herb",
+      "sp": [
+        2,
+        32,
+        0,
+        0,
+        0,
+        32
+      ],
+      "moves": [
+        "Dire Claw",
+        "Close Combat",
+        "Rock Tomb",
+        "Protect"
+      ]
+    },
+    {
+      "species": "Metagross",
+      "nature": "Jolly",
+      "ability": "Clear Body",
+      "item": "Metagrossite",
+      "sp": [
+        2,
+        32,
+        0,
+        0,
+        0,
+        32
+      ],
+      "moves": [
+        "Iron Head",
+        "Psychic Fangs",
+        "Stomping Tantrum",
+        "Protect"
+      ]
+    },
+    {
+      "species": "Farigiraf",
+      "nature": "Calm",
+      "ability": "Armor Tail",
+      "item": "Sitrus Berry",
+      "sp": [
+        31,
+        0,
+        15,
+        0,
+        20,
+        0
+      ],
+      "moves": [
+        "Expanding Force",
+        "Helping Hand",
+        "Imprison",
+        "Trick Room"
+      ]
+    }
+  ]
+}

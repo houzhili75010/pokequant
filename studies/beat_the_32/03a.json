@@ -1,0 +1,12 @@
+{
+  "study": "beat_the_32/03A",
+  "team": "jaylun_9n8hv7ldy6",
+  "member": "Charizard",
+  "form": "mega",
+  "builds": ["B32", "jaylun", "tweak"],
+  "tweak": [24, 0, 17, 11, 1, 13],
+  "attacks": ["固执双岩崩","岩石封锁","十万伏特"],
+  "fractions": ["1","99/100","97/100","19/20","9/10","7/8","17/20","4/5","3/4"],
+  "losses": [1,3,5,10,20],
+  "loss_denominators": [16,8,4]
+}

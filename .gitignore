@@ -1,0 +1,16 @@
+.work/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+studies/beat_the_32/p0-replay/
+studies/beat_the_32/results/
+data/raw/
+data/normalized/
+data/snapshots/
+Beat_the_32.md
+PokeQuant_Codex_Prompts.md
+.env
+.env.*
+*.egg-info/

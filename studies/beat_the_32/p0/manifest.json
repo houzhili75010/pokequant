@@ -1,0 +1,813 @@
+{
+  "study": "beat_the_32",
+  "time": "2026-12-30T05:06:41.375945+00:00",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "node": "v24.22.3",
+  "engine": {
+    "commit": "1c8d037b818862259d3debbf4ac4ee363b9d8a7a",
+    "sha256": "38d77eaf11f9db189de402d204b96e00151daf0b4abc75666f731482a4ab3b62",
+    "generation": 0,
+    "entry": "calculateChampions"
+  },
+  "inputs": {
+    "data/teams/jaylun.json": "84a971ab87493f89134f95c3436cf61c44424cf8ffeedfad32b3d2a7f67ea9d8",
+    "pokequant/__init__.py": "98c00b287ffc946136c314d27a0f6c5dd050213df69bf49be0b85332c54c56ff",
+    "pokequant/__main__.py": "ff6ea6d58a0546358bc7c4142ceb4f8c9c06d479c17691965338bda024b031e1",
+    "pokequant/bridge.cjs": "fa67a800752790ce1d726535d469fdd6c202a5f831ed9abb62640ec1054893a7",
+    "pokequant/coverage.py": "5b673cdc07d7b3284c2cded1cbf19b39c79525568c3b22e809b8e32ade3da938",
+    "pokequant/engine.py": "84b09b8be2ae90c749c7144f0425f047955c3c5c78b8d28ba7b0ee0226dc6561",
+    "pokequant/io.py": "4f335aa54a811e8f70130ad5624cdc9d0ba371c2e4bf2d14b7a540b51415a27e",
+    "pokequant/pokedb.py": "d38b366f375bad423df66905ccddc0a1292b6e672323f0d73ca9a415a61d57b7",
+    "pokequant/rules.py": "22334d9ecf620c32a3c3e6f515d024510c35ede6f7ae95e8ff043f4897ef2086",
+    "studies/beat_the_32/__init__.py": "1441c8f3f20935125828998a092421fee98d0d04198e8fbf106c4b8043697fe9",
+    "studies/beat_the_32/analysis.py": "a41798eee275476dbdaed3994083a886ecbdecfc84525b5cb6a7cc5fc5509287",
+    "studies/beat_the_32/matrix.py": "34b61b6c118b8f82645100821187387eb4b7e81ef7492e8a414492bf39249233",
+    "studies/beat_the_32/protocol.py": "4ea996dcdb48adc57eeb85f381efa824d3053ad4ddf2d2e5df09ffa95f7bc44a",
+    "studies/beat_the_32/report.py": "58ee3a2af6b20d2da27fdff67f5346cf7673fe28d2432c3c2903105d19688f38",
+    "studies/beat_the_32/run.py": "b9fd41aa4815d839884c0b06bd87cb6419a4e9151121e1370c48290201207b92",
+    "studies/beat_the_32/search.py": "d62a701c98a738fbf2e874f77bcbe2da665c76172ed344ff75ad2f5651b39643"
+  },
+  "sources": null,
+  "base": [
+    [
+      0,
+      0,
+      1,
+      32,
+      1,
+      32
+    ],
+    [
+      0,
+      0,
+      1,
+      32,
+      1,
+      32
+    ],
+    [
+      2,
+      0,
+      0,
+      32,
+      0,
+      32
+    ],
+    [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+    ],
+    [
+      2,
+      32,
+      0,
+      0,
+      0,
+      32
+    ],
+    [
+      32,
+      0,
+      2,
+      0,
+      32,
+      0
+    ]
+  ],
+  "team": {
+    "Whimsicott": {
+      "gen": 0,
+      "base": {
+        "hp": 60,
+        "atk": 67,
+        "def": 85,
+        "spa": 77,
+        "spd": 75,
+        "spe": 116
+      },
+      "stats": {
+        "hp": 135,
+        "atk": 78,
+        "def": 106,
+        "spa": 129,
+        "spd": 96,
+        "spe": 184
+      },
+      "ability": "Prankster",
+      "speed": 184
+    },
+    "Regidrago": {
+      "gen": 0,
+      "base": {
+        "hp": 200,
+        "atk": 100,
+        "def": 50,
+        "spa": 100,
+        "spd": 50,
+        "spe": 80
+      },
+      "stats": {
+        "hp": 275,
+        "atk": 108,
+        "def": 71,
+        "spa": 167,
+        "spd": 71,
+        "spe": 132
+      },
+      "ability": "Dragon's Maw",
+      "speed": 132
+    },
+    "Charizard": {
+      "gen": 0,
+      "base": {
+        "hp": 78,
+        "atk": 84,
+        "def": 78,
+        "spa": 109,
+        "spd": 85,
+        "spe": 100
+      },
+      "stats": {
+        "hp": 175,
+        "atk": 93,
+        "def": 118,
+        "spa": 154,
+        "spd": 105,
+        "spe": 133
+      },
+      "ability": "Blaze",
+      "speed": 133
+    },
+    "Sneasler": {
+      "gen": 0,
+      "base": {
+        "hp": 80,
+        "atk": 130,
+        "def": 60,
+        "spa": 40,
+        "spd": 80,
+        "spe": 120
+      },
+      "stats": {
+        "hp": 157,
+        "atk": 200,
+        "def": 80,
+        "spa": 54,
+        "spd": 100,
+        "spe": 172
+      },
+      "ability": "Unburden",
+      "speed": 172
+    },
+    "Metagross": {
+      "gen": 0,
+      "base": {
+        "hp": 80,
+        "atk": 135,
+        "def": 130,
+        "spa": 95,
+        "spd": 90,
+        "spe": 70
+      },
+      "stats": {
+        "hp": 157,
+        "atk": 187,
+        "def": 150,
+        "spa": 103,
+        "spd": 110,
+        "spe": 134
+      },
+      "ability": "Clear Body",
+      "speed": 134
+    },
+    "Farigiraf": {
+      "gen": 0,
+      "base": {
+        "hp": 120,
+        "atk": 90,
+        "def": 70,
+        "spa": 110,
+        "spd": 70,
+        "spe": 60
+      },
+      "stats": {
+        "hp": 226,
+        "atk": 99,
+        "def": 105,
+        "spa": 130,
+        "spd": 121,
+        "spe": 80
+      },
+      "ability": "Armor Tail",
+      "speed": 80
+    },
+    "Charizard-Mega-Y": {
+      "gen": 0,
+      "base": {
+        "hp": 78,
+        "atk": 104,
+        "def": 78,
+        "spa": 159,
+        "spd": 115,
+        "spe": 100
+      },
+      "stats": {
+        "hp": 175,
+        "atk": 111,
+        "def": 118,
+        "spa": 209,
+        "spd": 135,
+        "spe": 133
+      },
+      "ability": "Drought",
+      "speed": 133
+    },
+    "Metagross-Mega": {
+      "gen": 0,
+      "base": {
+        "hp": 80,
+        "atk": 145,
+        "def": 150,
+        "spa": 105,
+        "spd": 110,
+        "spe": 110
+      },
+      "stats": {
+        "hp": 157,
+        "atk": 197,
+        "def": 170,
+        "spa": 112,
+        "spd": 130,
+        "spe": 178
+      },
+      "ability": "Tough Claws",
+      "speed": 178
+    }
+  },
+  "search": {
+    "space": 586680,
+    "budgets": [
+      {
+        "budget": "0",
+        "legal": 1,
+        "vectors": 1,
+        "front": 1,
+        "chosen": null,
+        "seconds": 0.0024
+      },
+      {
+        "budget": "4",
+        "legal": 206,
+        "vectors": 22,
+        "front": 4,
+        "chosen": null,
+        "seconds": 0.003
+      },
+      {
+        "budget": "8",
+        "legal": 1591,
+        "vectors": 142,
+        "front": 13,
+        "chosen": null,
+        "seconds": 0.0045
+      },
+      {
+        "budget": "16",
+        "legal": 15709,
+        "vectors": 668,
+        "front": 44,
+        "chosen": null,
+        "seconds": 0.0223
+      },
+      {
+        "budget": "free",
+        "legal": 586680,
+        "vectors": 5443,
+        "front": 160,
+        "chosen": [
+          24,
+          0,
+          16,
+          0,
+          1,
+          25
+        ],
+        "seconds": 0.84
+      }
+    ],
+    "seconds": 1.2003
+  },
+  "budget_origin": "B32",
+  "neighborhood_origin": "Jaylun",
+  "bulk": 781,
+  "policy": "先要求速度≥133、确耐爽朗双岩崩，再依次最大化固执双岩崩存活、十万伏特存活、双热风击杀大狃拉、先手分。并列优先最小 d，其次按 SP 字典序。",
+  "lines": {
+    "中性满速80族": 132,
+    "原配喷Y": 133,
+    "爽朗巨金怪": 134,
+    "极速龙柱": 145,
+    "中性满速100族": 152,
+    "固执地龙": 154,
+    "爽朗地龙": 169,
+    "固执大狃拉": 172,
+    "胆小风妖精": 184,
+    "胆小电柱": 277
+  },
+  "probes": [
+    [
+      "爽朗双岩崩",
+      2,
+      {
+        "species": "Garchomp",
+        "nature": "Jolly",
+        "ability": "Rough Skin",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "Rock Slide",
+      2,
+      "Sun",
+      95,
+      0,
+      true
+    ],
+    [
+      "固执双岩崩",
+      2,
+      {
+        "species": "Garchomp",
+        "nature": "Adamant",
+        "ability": "Rough Skin",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "Rock Slide",
+      2,
+      "Sun",
+      95,
+      0,
+      true
+    ],
+    [
+      "爽朗单岩崩",
+      2,
+      {
+        "species": "Garchomp",
+        "nature": "Jolly",
+        "ability": "Rough Skin",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "Rock Slide",
+      1,
+      "Sun",
+      95,
+      0,
+      true
+    ],
+    [
+      "岩石封锁",
+      2,
+      {
+        "species": "Sneasler",
+        "nature": "Adamant",
+        "ability": "Unburden",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "Rock Tomb",
+      1,
+      "Sun",
+      95,
+      0,
+      true
+    ],
+    [
+      "十万伏特",
+      4,
+      {
+        "species": "Regieleki",
+        "nature": "Timid",
+        "ability": "Transistor",
+        "sp": [
+          2,
+          0,
+          0,
+          32,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "Thunderbolt",
+      1,
+      "Sun",
+      100,
+      0,
+      true
+    ],
+    [
+      "晴天巨声",
+      4,
+      {
+        "species": "Primarina",
+        "nature": "Modest",
+        "ability": "Liquid Voice",
+        "sp": [
+          32,
+          0,
+          2,
+          32,
+          0,
+          0
+        ],
+        "item": ""
+      },
+      "Hyper Voice",
+      2,
+      "Sun",
+      100,
+      0,
+      true
+    ],
+    [
+      "无天气巨声",
+      4,
+      {
+        "species": "Primarina",
+        "nature": "Modest",
+        "ability": "Liquid Voice",
+        "sp": [
+          32,
+          0,
+          2,
+          32,
+          0,
+          0
+        ],
+        "item": ""
+      },
+      "Hyper Voice",
+      2,
+      null,
+      100,
+      0,
+      true
+    ],
+    [
+      "日光束·海壬A",
+      3,
+      {
+        "species": "Primarina",
+        "nature": "Modest",
+        "ability": "Liquid Voice",
+        "sp": [
+          32,
+          0,
+          2,
+          32,
+          0,
+          0
+        ],
+        "item": ""
+      },
+      "Solar Beam",
+      1,
+      "Sun",
+      100,
+      0,
+      true
+    ],
+    [
+      "日光束·海壬B",
+      3,
+      {
+        "species": "Primarina",
+        "nature": "Modest",
+        "ability": "Liquid Voice",
+        "sp": [
+          32,
+          0,
+          25,
+          8,
+          0,
+          1
+        ],
+        "item": ""
+      },
+      "Solar Beam",
+      1,
+      "Sun",
+      100,
+      0,
+      true
+    ],
+    [
+      "双热风·猩猩",
+      3,
+      {
+        "species": "Rillaboom",
+        "nature": "Adamant",
+        "ability": "Grassy Surge",
+        "sp": [
+          32,
+          32,
+          2,
+          0,
+          0,
+          0
+        ],
+        "item": ""
+      },
+      "Heat Wave",
+      2,
+      "Sun",
+      90,
+      0,
+      true
+    ],
+    [
+      "双热风·大狃拉",
+      3,
+      {
+        "species": "Sneasler",
+        "nature": "Adamant",
+        "ability": "Unburden",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "Heat Wave",
+      2,
+      "Sun",
+      90,
+      0,
+      true
+    ],
+    [
+      "固执双岩崩·削3",
+      2,
+      {
+        "species": "Garchomp",
+        "nature": "Adamant",
+        "ability": "Rough Skin",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "Rock Slide",
+      2,
+      "Sun",
+      95,
+      3,
+      false
+    ],
+    [
+      "固执双岩崩·削1/8",
+      2,
+      {
+        "species": "Garchomp",
+        "nature": "Adamant",
+        "ability": "Rough Skin",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": ""
+      },
+      "Rock Slide",
+      2,
+      "Sun",
+      95,
+      -8,
+      false
+    ],
+    [
+      "固执双岩崩·命玉",
+      2,
+      {
+        "species": "Garchomp",
+        "nature": "Adamant",
+        "ability": "Rough Skin",
+        "sp": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "item": "Life Orb"
+      },
+      "Rock Slide",
+      2,
+      "Sun",
+      95,
+      0,
+      false
+    ],
+    [
+      "十万伏特·磁铁",
+      4,
+      {
+        "species": "Regieleki",
+        "nature": "Timid",
+        "ability": "Transistor",
+        "sp": [
+          2,
+          0,
+          0,
+          32,
+          0,
+          32
+        ],
+        "item": "Magnet"
+      },
+      "Thunderbolt",
+      1,
+      "Sun",
+      100,
+      0,
+      false
+    ],
+    [
+      "雨天巨声",
+      4,
+      {
+        "species": "Primarina",
+        "nature": "Modest",
+        "ability": "Liquid Voice",
+        "sp": [
+          32,
+          0,
+          2,
+          32,
+          0,
+          0
+        ],
+        "item": ""
+      },
+      "Hyper Voice",
+      2,
+      "Rain",
+      100,
+      0,
+      false
+    ],
+    [
+      "雨天双热风·猩猩",
+      3,
+      {
+        "species": "Rillaboom",
+        "nature": "Adamant",
+        "ability": "Grassy Surge",
+        "sp": [
+          32,
+          32,
+          2,
+          0,
+          0,
+          0
+        ],
+        "item": ""
+      },
+      "Heat Wave",
+      2,
+      "Rain",
+      90,
+      0,
+      false
+    ],
+    [
+      "日光束·海壬A削1/8",
+      3,
+      {
+        "species": "Primarina",
+        "nature": "Modest",
+        "ability": "Liquid Voice",
+        "sp": [
+          32,
+          0,
+          2,
+          32,
+          0,
+          0
+        ],
+        "item": ""
+      },
+      "Solar Beam",
+      1,
+      "Sun",
+      100,
+      -8,
+      false
+    ],
+    [
+      "雨天日光束·蓄力后",
+      3,
+      {
+        "species": "Primarina",
+        "nature": "Modest",
+        "ability": "Liquid Voice",
+        "sp": [
+          32,
+          0,
+          2,
+          32,
+          0,
+          0
+        ],
+        "item": ""
+      },
+      "Solar Beam",
+      1,
+      "Rain",
+      100,
+      0,
+      false
+    ]
+  ],
+  "bulk_upgrades": {
+    "耐久·24/0/17/11/1/13": [
+      24,
+      0,
+      17,
+      11,
+      1,
+      13
+    ],
+    "耐久·24/0/18/11/0/13": [
+      24,
+      0,
+      18,
+      11,
+      0,
+      13
+    ],
+    "耐久·25/0/17/11/0/13": [
+      25,
+      0,
+      17,
+      11,
+      0,
+      13
+    ]
+  },
+  "matrix_cells": 0,
+  "cache": {
+    "hits": 5091,
+    "misses": 4958,
+    "maxsize": 16384,
+    "currsize": 4958
+  },
+  "seconds": 2.168
+}

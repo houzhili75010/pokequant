@@ -1,0 +1,6 @@
+[
+  {"op":"stats","team":"jaylun_9n8hv7ldy6","member":"Charizard","form":"base"},
+  {"op":"speed","member":"Regidrago","wind":true},
+  {"op":"damage","member":"Charizard","form":"mega","build":"tweak","scenario":"固执双岩崩","hp":176},
+  {"op":"damage","member":"喷火龙","form":"mega","build":"B32","scenario":"日光束·海壬B"}
+]

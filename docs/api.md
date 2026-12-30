@@ -1,0 +1,24 @@
+# 离线脚本接口 v1
+
+在仓库根目录使用 Python 3.12、NumPy 2.3.5 和 Node 24。命令 `python -m pokequant query --offline --input examples/batch.json` 读取一个对象或对象数组，不传文件则读 UTF-8 标准输入。返回相同形状的 JSON，数组按输入顺序，整批复用一个 Node 进程。每一项都检查 ok，错误项返回 error.code 与 message。格式损坏或无法加载引擎时进程退出码为 1。
+
+```python
+from pokequant.api import query
+
+mon = dict(team="jaylun", member="Charizard", form="mega", build="tweak")
+stats, hit = query([dict(mon, op="stats"),
+                    dict(mon, op="damage", scenario="固执双岩崩", hp=176)])
+assert hit["ok"]
+print(hit["result"]["hit"]["survival"])  # 15/16
+```
+
+| op | 参数与输出 |
+| --- | --- |
+| stats | 返回形态、性格、种族值、实数、特性和速度 |
+| speed | stage 为 −6 到 6 的整数，wind、unburden、paralysis 为布尔值。原配大狃拉轻装开关表示道具已消耗 |
+| damage | 喷火龙 mega，scenario 取 [P0 配置](../studies/beat_the_32/protocol.py) 中任意场景原名。可传整数 hp 覆盖受击方当前 HP，已含削血的场景禁止叠加。保留输入、命中率、16 档、范围、击杀与存活概率、剩余 HP。hit 按命中条件，including_miss 包括落空，均无暴击。单、双目标由场景确定 |
+| optimize | 喷火龙 mega，不传 build，budget 为 0、4、8、16 或 free。显式启动旧 P0 搜索并筛选指定前沿，choice 为空表示示范约束无解。03A 不调用 |
+
+team 接受 jaylun 或 jaylun_9n8hv7ldy6，省略为前者。member 用队表英文名，喷火龙另支持喷火龙、リザードン。form 默认为 base，Charizard 和 Metagross 支持 mega。build 默认为 jaylun，可指定 B32，喷火龙另有 tweak。计算引擎锁定在世代 0，每个进程只有一个规则和版本，缓存按完整双方对象、场景参数与目标数隔离。
+
+[批量示例](../examples/batch.json) · [实现](../pokequant/api.py)。`validate` 校验面板，`explain` 重放 P0，`compare` 默认含本地 P1，`survival` 运行 03A。任意队伍导入、反求最低击杀投入、威胁扫描和 matchup 命令仍属规划。

@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>PokéQuant · M-9 双打</title>
+<style>
+body{font:15px/1.6 system-ui;margin:3vw;color:#163537;background:#f6f7f4}h1{letter-spacing:-1px}
+select,button{font:inherit;padding:.4em;background:white;border:1px solid #b9cdca;border-radius:5px;cursor:pointer}
+main{display:flex;gap:20px;align-items:flex-start}table{border-collapse:collapse;text-align:center;white-space:nowrap}
+th,td{padding:4px 7px;border-bottom:1px solid #dfe6e4}th,aside{position:sticky;top:0;background:#f6f7f4}
+aside{min-width:270px;flex:1;max-height:95vh;overflow:auto}pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
+td button{width:100%;min-width:53px;border:0}tr:hover, .sel{background:#f8dcba}
+@media(max-width:900px){main{display:block;overflow:auto}aside{position:static}}
+</style><h1>PokéQuant　/　M-9 双打覆盖</h1>
+<p>真实名次 × 假设配置。点击任意数值查看双方配置、招式和伤害档位。每行独立，喷火龙 Y 自带晴天，其余无天气，均无场地。对方无道具，物攻或特攻加成性格，主攻和速度各 32、HP 2。</p>
+<p>同优先度先手含同速半分。出招取各招最高击杀率，承伤取指定一招后的存活率。均以命中为条件，一击分母 16，两击分母 256，含第一击已击杀。连续同招、无干扰、无随机追加效果，无后备替换。详见研究报告。</p>
+<label>成员 <select id="pick"></select></label> <label>样本 <select id="size"><option>20</option><option>50</option></select></label>
+<main><table><thead><tr><th>名次与对手</th><th>先手</th><th>顺风</th><th>出招一击</th><th>两击内</th><th>承伤一次</th><th>两次</th></tr></thead><tbody></tbody></table>
+<aside><h3 id="title"></h3><pre id="detail"></pre></aside></main>
+<script>
+const data=/*CELLS*/;
+const $=id=>document.getElementById(id), key=x=>x.member+' · '+x.group;
+for(const k of new Set(data.map(key))) $('pick').add(new Option(k,k));
+$('pick').value='喷火龙Y · 原配';
+function draw(){
+ const body=document.querySelector('tbody');body.replaceChildren();
+ for(const x of data.filter(x=>key(x)===$('pick').value&&x.rank<=+$('size').value)){
+  const tr=body.insertRow();tr.insertCell().textContent=x.rank+' '+x.foe;
+  for(const [k,n] of Object.entries({first:1,wind:1,ohko:16,two:256,survive:16,survive2:256})){
+   const btn=document.createElement('button'),p=x[k]/n;
+   btn.textContent=+(p*100).toFixed(1)+'%';btn.style.background='rgba(38,172,146,'+(.04+.38*p)+')';
+   btn.onclick=()=>{
+    body.querySelector('.sel')?.classList.remove('sel');tr.classList.add('sel');
+    $('title').textContent=key(x)+' → '+x.foe+'　'+k+' '+x[k]+'/'+n;
+    const spells=k.startsWith('survive')?[x.incoming]:x.outgoing;
+    $('detail').textContent=spells.map(m=>m.move+'　击杀 '+m.ko+'/16，累积 '+m.ko2+'/256\n首击 '+m.rolls.join(' ')+'\n次击 '+m.second.join(' ')).join('\n\n')+'\n\n'+JSON.stringify(x,null,2).replace(/\[\s+([\d,\s]+)\]/g,(_,a)=>'['+a.replace(/\s+/g,'')+']');
+   };tr.insertCell().append(btn);
+  }
+ }body.querySelector('button').click();
+}
+$('pick').onchange=$('size').onchange=draw;draw();
+</script></html>
